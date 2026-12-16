@@ -679,10 +679,11 @@
       <p style="font-size:12px;color:var(--muted);margin-bottom:4px">
         Informe a URL de um arquivo JSON (ex.: GitHub Gist raw, GitHub Pages). Ao importar, os dados são mesclados por <code>id</code>.
       </p>
-      <input id="syncUrl" class="input-block" placeholder="https://exemplo.com/dados.json" />
+      <input id="syncUrl" class="input-block" placeholder="https://raw.githubusercontent.com/rst369/plan-gastos-wise/main/bd_wysecopy.json" />
       <div class="btn-row">
         <button class="btn-primary" id="btnSyncNow">Importar agora</button>
         <button class="btn-ghost" id="btnAutoSync">Auto-sync: OFF</button>
+        <button class="btn-ghost" id="btnSyncGithub" style="margin-top:8px">Importar do GitHub (padrão)</button>
       </div>
       <div class="sync-status" id="syncStatus">Nunca sincronizado</div>
       <div class="btn-row" style="margin-top:12px">
@@ -845,6 +846,7 @@
    ESTADO / STORAGE
    ============================================================ */
 const STORAGE_KEY = 'fluxo_v1';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/rst369/plan-gastos-wise/main/bd_wysecopy.json';
 
 const DEFAULT_STATE = {
   contas: [
@@ -859,7 +861,7 @@ const DEFAULT_STATE = {
   lancamentos: [],
   tinha: 0,
   tinhaPorMes: {},
-  sync: { url: '', auto: false, lastSync: null }
+  sync: { url: GITHUB_RAW_URL, auto: true, lastSync: null }
 };
 
 let state = loadState();
@@ -1800,6 +1802,17 @@ document.getElementById('btnSyncNow').addEventListener('click', async () => {
   await syncFromUrl(url);
 });
 
+
+
+document.getElementById('btnSyncGithub').addEventListener('click', async () => {
+  document.getElementById('syncUrl').value = GITHUB_RAW_URL;
+  state.sync.url = GITHUB_RAW_URL;
+  state.sync.auto = true;
+  saveState();
+  fillConfig();
+  await syncFromUrl(GITHUB_RAW_URL);
+});
+
 function updateSyncIndicator(cls, text) {
   const el = document.getElementById('syncIndicator');
   if (!state.sync?.url || !state.sync?.auto) { el.classList.remove('show'); return; }
@@ -1901,6 +1914,7 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
 /* ============================================================
    INIT
    ============================================================ */
+   
 initFilters();
 renderHome();
 dataInput.value = todayISO();
