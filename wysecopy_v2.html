@@ -8,6 +8,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+    /* Filtros — tela de registros */
+    .filters-card { padding: 14px 16px; }
+    .filter-row { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+    .filter-row:last-child { margin-bottom:0; }
+    .filter-seg {
+      display:flex; background:#EEF1F4; border-radius:10px; padding:3px;
+      width:100%;
+    }
+    .filter-seg button {
+      flex:1; background:transparent; border:none; padding:8px 10px;
+      font-size:12px; font-weight:700; color:var(--muted);
+      border-radius:8px; cursor:pointer; font-family:inherit;
+      letter-spacing:0.3px;
+    }
+    .filter-seg button.active { background:#fff; color:var(--primary); box-shadow:0 1px 2px rgba(0,0,0,0.08); }
+    .filter-field {
+      flex:1; min-width:110px;
+      border:1px solid var(--border); border-radius:10px;
+      padding:9px 10px; font-size:13px; font-weight:600;
+      color:var(--text); background:#fff; font-family:inherit;
+    }
+    .filter-label {
+      display:block; font-size:10px; font-weight:700;
+      color:var(--muted); text-transform:uppercase;
+      letter-spacing:0.5px; margin-bottom:4px;
+    }
+    .filter-summary {
+      display:flex; gap:14px; flex-wrap:wrap;
+      padding:10px 0 2px; font-size:12px; color:var(--muted);
+      font-weight:600;
+    }
+    .filter-summary b { color:var(--text); font-weight:700; }
+    .filter-summary .red b { color:var(--red); }
+    .filter-summary .green b { color:var(--green); }
+    .filter-clear {
+      background:none; border:none; color:var(--primary);
+      font-size:12px; font-weight:700; cursor:pointer;
+      padding:6px 8px; font-family:inherit;
+      text-decoration:underline;
+    }
+    .filters-empty {
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      padding: 24px 0; color:var(--muted); font-size:13px; text-align:center;
+    }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
     --primary: #0F4C5C;
@@ -538,6 +582,59 @@
       </button>
       <div class="brand-name" style="font-size:17px">Todos os registros</div>
     </div>
+
+    <div class="card filters-card" style="margin-top:8px">
+      <!-- Modo de data: relativo x absoluto -->
+      <div class="filter-row">
+        <div class="filter-seg" id="filterDateMode">
+          <button class="active" data-mode="relative">Por mês</button>
+          <button data-mode="absolute">Intervalo</button>
+        </div>
+      </div>
+
+      <!-- Relativo: mês + ano -->
+      <div class="filter-row" id="filterRelativeRow">
+        <div style="flex:1;min-width:130px">
+          <label class="filter-label">Mês</label>
+          <select class="filter-field" id="filterMes" style="width:100%"></select>
+        </div>
+        <div style="flex:1;min-width:100px">
+          <label class="filter-label">Ano</label>
+          <select class="filter-field" id="filterAno" style="width:100%"></select>
+        </div>
+      </div>
+
+      <!-- Absoluto: de / até -->
+      <div class="filter-row" id="filterAbsoluteRow" style="display:none">
+        <div style="flex:1;min-width:130px">
+          <label class="filter-label">De</label>
+          <input type="date" class="filter-field" id="filterDe" style="width:100%" />
+        </div>
+        <div style="flex:1;min-width:130px">
+          <label class="filter-label">Até</label>
+          <input type="date" class="filter-field" id="filterAte" style="width:100%" />
+        </div>
+      </div>
+
+      <!-- Categoria / Conta -->
+      <div class="filter-row">
+        <div style="flex:1;min-width:130px">
+          <label class="filter-label">Categoria</label>
+          <select class="filter-field" id="filterCategoria" style="width:100%"></select>
+        </div>
+        <div style="flex:1;min-width:130px">
+          <label class="filter-label">Carteira</label>
+          <select class="filter-field" id="filterConta" style="width:100%"></select>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:6px">
+        <button class="filter-clear" id="filterClear">Limpar filtros</button>
+      </div>
+
+      <div class="filter-summary" id="filterSummary"></div>
+    </div>
+
     <div class="card" style="margin-top:8px"><div id="todosList"></div></div>
   </div>
 
@@ -973,14 +1070,177 @@ function renderTodasContas() {
     });
   });
 }
-function renderTodosLancamentos() {
-  const el = document.getElementById('todosList');
-  const todos = state.lancamentos.slice().sort((a,b) =>
+/* ============================================================
+   FILTROS — TODOS OS REGISTROS
+   ============================================================ */
+const FILTER_DEFAULTS = {
+  mode: 'relative',       // 'relative' | 'absolute'
+  mes: String(new Date().getMonth()),
+  ano: String(new Date().getFullYear()),
+  de: '',
+  ate: '',
+  categoria: '',
+  conta: ''
+};
+let filterState = { ...FILTER_DEFAULTS };
+
+const filterDateMode = document.getElementById('filterDateMode');
+const filterRelativeRow = document.getElementById('filterRelativeRow');
+const filterAbsoluteRow = document.getElementById('filterAbsoluteRow');
+const filterMes = document.getElementById('filterMes');
+const filterAno = document.getElementById('filterAno');
+const filterDe = document.getElementById('filterDe');
+const filterAte = document.getElementById('filterAte');
+const filterCategoria = document.getElementById('filterCategoria');
+const filterConta = document.getElementById('filterConta');
+
+function initFilters() {
+  const cur = mesAtual();
+  // meses
+  filterMes.innerHTML =
+    `<option value="all">Todos os meses</option>` +
+    MESES.map((n,i) => `<option value="${i}">${n}</option>`).join('');
+  filterMes.value = String(cur.m);
+  // anos
+  const anos = anosDisponiveis();
+  filterAno.innerHTML = anos.map(y => `<option value="${y}">${y}</option>`).join('');
+  filterAno.value = String(cur.y);
+  // categorias
+  filterCategoria.innerHTML =
+    `<option value="">Todas</option>` +
+    state.categorias.map(c => `<option value="${c}">${c}</option>`).join('');
+  // contas
+  filterConta.innerHTML =
+    `<option value="">Todas</option>` +
+    state.contas.map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+
+  // sincroniza estado visual
+  filterDateMode.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === filterState.mode);
+  });
+  filterRelativeRow.style.display = filterState.mode === 'relative' ? 'flex' : 'none';
+  filterAbsoluteRow.style.display = filterState.mode === 'absolute' ? 'flex' : 'none';
+}
+
+function refreshFilterOptions() {
+  // reconstrói selects que dependem de dados dinâmicos
+  const prevCat = filterCategoria.value;
+  filterCategoria.innerHTML =
+    `<option value="">Todas</option>` +
+    state.categorias.map(c => `<option value="${c}">${c}</option>`).join('');
+  filterCategoria.value = state.categorias.includes(prevCat) ? prevCat : '';
+
+  const prevConta = filterConta.value;
+  filterConta.innerHTML =
+    `<option value="">Todas</option>` +
+    state.contas.map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+  filterConta.value = state.contas.some(c => c.id === prevConta) ? prevConta : '';
+
+  const prevAno = filterAno.value;
+  const anos = anosDisponiveis();
+  filterAno.innerHTML = anos.map(y => `<option value="${y}">${y}</option>`).join('');
+  filterAno.value = anos.includes(parseInt(prevAno,10)) ? prevAno : String(anos[0]);
+}
+
+function getFilteredLancamentos() {
+  const f = filterState;
+  return state.lancamentos.filter(l => {
+    // data
+    if (f.mode === 'relative') {
+      const ym = ymOf(l.data);
+      if (f.mes === 'all') {
+        if (!ym.startsWith(f.ano)) return false;
+      } else {
+        const target = `${f.ano}-${String(parseInt(f.mes,10)+1).padStart(2,'0')}`;
+        if (ym !== target) return false;
+      }
+    } else {
+      if (f.de && (l.data||'') < f.de) return false;
+      if (f.ate && (l.data||'') > f.ate) return false;
+    }
+    // categoria
+    if (f.categoria && (l.categoria||'') !== f.categoria) return false;
+    // conta
+    if (f.conta && (l.contaId||'') !== f.conta) return false;
+    return true;
+  }).sort((a,b) =>
     (b.data||'').localeCompare(a.data||'') || (b.criadoEm||0)-(a.criadoEm||0));
-  if (!todos.length) { el.innerHTML = emptyState('Nenhum registro ainda'); return; }
-  el.innerHTML = todos.map(renderRecentItem).join('');
+}
+
+function renderTodosLancamentos() {
+  refreshFilterOptions();
+  const el = document.getElementById('todosList');
+  const filtered = getFilteredLancamentos();
+  const hasFilter =
+    filterState.mode === 'absolute' && (filterState.de || filterState.ate) ||
+    filterState.categoria ||
+    filterState.conta ||
+    (filterState.mode === 'relative' && filterState.mes === 'all' ? false : false);
+
+  // resumo
+  const totalG = somarTipo(filtered, 'gasto');
+  const totalGa = somarTipo(filtered, 'ganho');
+  const saldo = totalGa - totalG;
+  const summaryEl = document.getElementById('filterSummary');
+  summaryEl.innerHTML = `
+    <span><b>${filtered.length}</b> registro(s)</span>
+    <span class="red">Despesas <b>${fmtBRL(totalG)}</b></span>
+    <span class="green">Receitas <b>${fmtBRL(totalGa)}</b></span>
+    <span>Saldo <b>${fmtBRL(saldo)}</b></span>
+  `;
+
+  if (!state.lancamentos.length) {
+    el.innerHTML = emptyState('Nenhum registro ainda');
+    return;
+  }
+  if (!filtered.length) {
+    el.innerHTML = emptyState('Nenhum registro com os filtros aplicados');
+    return;
+  }
+  el.innerHTML = filtered.map(renderRecentItem).join('');
   el.querySelectorAll('.recent-item').forEach(item => item.addEventListener('click', () => openDetail(item.dataset.id)));
 }
+
+/* Eventos dos filtros */
+filterDateMode.querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    filterState.mode = b.dataset.mode;
+    filterDateMode.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    filterRelativeRow.style.display = filterState.mode === 'relative' ? 'flex' : 'none';
+    filterAbsoluteRow.style.display = filterState.mode === 'absolute' ? 'flex' : 'none';
+    renderTodosLancamentos();
+  });
+});
+filterMes.addEventListener('change', () => { filterState.mes = filterMes.value; renderTodosLancamentos(); });
+filterAno.addEventListener('change', () => { filterState.ano = filterAno.value; renderTodosLancamentos(); });
+filterDe.addEventListener('change', () => { filterState.de = filterDe.value; renderTodosLancamentos(); });
+filterAte.addEventListener('change', () => { filterState.ate = filterAte.value; renderTodosLancamentos(); });
+filterCategoria.addEventListener('change', () => { filterState.categoria = filterCategoria.value; renderTodosLancamentos(); });
+filterConta.addEventListener('change', () => { filterState.conta = filterConta.value; renderTodosLancamentos(); });
+
+document.getElementById('filterClear').addEventListener('click', () => {
+  const cur = mesAtual();
+  filterState = {
+    mode: 'relative',
+    mes: String(cur.m),
+    ano: String(cur.y),
+    de: '',
+    ate: '',
+    categoria: '',
+    conta: ''
+  };
+  // reflete no DOM
+  filterDateMode.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.mode === 'relative'));
+  filterRelativeRow.style.display = 'flex';
+  filterAbsoluteRow.style.display = 'none';
+  filterMes.value = String(cur.m);
+  filterAno.value = String(cur.y);
+  filterDe.value = '';
+  filterAte.value = '';
+  filterCategoria.value = '';
+  filterConta.value = '';
+  renderTodosLancamentos();
+});
 
 /* ============================================================
    NAVEGAÇÃO
@@ -1641,6 +1901,7 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
 /* ============================================================
    INIT
    ============================================================ */
+initFilters();
 renderHome();
 dataInput.value = todayISO();
 
