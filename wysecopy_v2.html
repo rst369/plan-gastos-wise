@@ -846,6 +846,7 @@
    ESTADO / STORAGE
    ============================================================ */
 const STORAGE_KEY = 'fluxo_v1';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/rst369/plan-gastos-wise/main/bd_wysecopy.json';
 
 const DEFAULT_STATE = {
   contas: [
@@ -1801,7 +1802,7 @@ document.getElementById('btnSyncNow').addEventListener('click', async () => {
   await syncFromUrl(url);
 });
 
-const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/rst369/plan-gastos-wise/main/bd_wysecopy.json';
+
 
 document.getElementById('btnSyncGithub').addEventListener('click', async () => {
   document.getElementById('syncUrl').value = GITHUB_RAW_URL;
@@ -1913,6 +1914,7 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
 /* ============================================================
    INIT
    ============================================================ */
+   
 initFilters();
 renderHome();
 dataInput.value = todayISO();
