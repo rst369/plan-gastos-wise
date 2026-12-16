@@ -3,247 +3,458 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Wiserael — Finanças</title>
+<title>Fluxo — Finanças Pessoais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
-    --purple: #5B21B6;
-    --purple-bg: #5A189A;
-    --bg: #F2F2F7;
+    --primary: #0F4C5C;
+    --primary-dark: #0A3440;
+    --primary-light: #1B6B7A;
+    --bg: #F4F5F7;
     --card: #FFFFFF;
-    --text: #2C2C2E;
-    --muted: #8E8E93;
-    --red: #E63946;
-    --green: #10B981;
-    --radius: 16px;
+    --text: #1F2933;
+    --muted: #7B8794;
+    --red: #C0392B;
+    --green: #2E7D32;
+    --amber: #B7791F;
+    --border: #E4E7EB;
+    --radius: 20px;
   }
   html, body { height: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #E9E9EE;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #DDE1E6;
     display: flex; justify-content: center;
     min-height: 100vh;
+    color: var(--text);
   }
   .phone {
     width: 100%; max-width: 430px;
     background: var(--bg);
     min-height: 100vh;
     position: relative; overflow-x: hidden;
-    padding-bottom: 80px;
+    padding-bottom: 90px;
   }
   @media (min-width: 900px) {
-    body { background: #DADAE0; padding: 24px 0; align-items: flex-start; }
+    body { background: #CBD2D9; padding: 24px 0; align-items: flex-start; }
     .phone {
       max-width: 1100px;
       border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
       min-height: calc(100vh - 48px);
-      padding-bottom: 90px;
+      padding-bottom: 100px;
     }
-    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; padding: 0 14px; }
-    .home-grid .card { margin: 0 0 14px; }
-    .bottom-nav { max-width: 1100px; border-radius: 0 0 24px 24px; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 0 16px; }
+    .home-grid .card { margin: 0 0 16px; }
   }
 
-  .top-bar { display:flex; align-items:center; justify-content:center; padding:16px 16px 6px; position:relative; }
-  .logo { font-size:26px; font-weight:800; letter-spacing:-0.5px; color:var(--purple); }
-  .logo span { color:#6B6B6B; font-weight:700; }
+  /* Top bar */
+  .top-bar {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 20px 8px;
+  }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand-mark {
+    width:30px; height:30px; border-radius:8px;
+    background: var(--primary);
+    display:grid; place-items:center; color:#fff;
+  }
+  .brand-name {
+    font-size:20px; font-weight:700; letter-spacing:-0.4px; color:var(--primary);
+  }
+  .top-actions { display:flex; align-items:center; gap:6px; }
+  .icon-btn {
+    width:36px; height:36px; border-radius:10px;
+    display:grid; place-items:center;
+    color:var(--muted); cursor:pointer; background:transparent; border:none;
+  }
+  .icon-btn:hover { background: var(--border); }
   .sync-indicator {
-    position:absolute; right:16px; top:50%; transform:translateY(-50%);
     display:none; align-items:center; gap:6px;
     color:var(--muted); font-size:11px; font-weight:600;
+    padding:0 8px;
   }
   .sync-indicator.show { display:flex; }
   .sync-indicator .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
-  .sync-indicator.syncing .dot { background:#F59E0B; }
+  .sync-indicator.syncing .dot { background:var(--amber); }
   .sync-indicator.error .dot { background:var(--red); }
 
-  .card { background:var(--card); border-radius:var(--radius); margin:0 12px 14px; padding:16px 18px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
-  .card h2 { text-align:center; font-size:17px; font-weight:700; color:#48484A; margin-bottom:14px; }
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin: 0 14px 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 12px;
+  }
 
-  .summary-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; font-size:15px; }
-  .summary-row .label { color:#6C6C70; }
-  .summary-row .value { font-weight:700; color:var(--purple); }
-  .summary-row.red .value { color:var(--red); }
-  .summary-row.green .value { color:var(--green); }
-  .divider { height:1px; background:#EDEDF0; margin:6px 0; }
-  .see-all { display:block; text-align:center; margin-top:14px; color:#3A3A3C; font-weight:600; font-size:13px; letter-spacing:0.5px; text-decoration:none; cursor:pointer; }
+  /* Summary */
+  .summary-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 8px 0; font-size: 15px;
+  }
+  .summary-row .label { color: var(--muted); font-weight:500; }
+  .summary-row .value { font-weight: 700; color: var(--text); }
+  .summary-row.red .value { color: var(--red); }
+  .summary-row.green .value { color: var(--green); }
+  .summary-row.primary .value { color: var(--primary); }
+  .divider { height: 1px; background: var(--border); margin: 8px 0; }
 
-  .recent-item { display:flex; align-items:flex-start; gap:8px; padding:10px 0; border-bottom:1px solid #F0F0F3; cursor:pointer; }
+  /* See all */
+  .see-all {
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--primary); font-weight: 600; font-size: 13px;
+    text-decoration: none; cursor: pointer;
+  }
+
+  /* Recent item */
+  .recent-item {
+    display:flex; align-items:flex-start; gap:10px;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+    cursor:pointer;
+  }
   .recent-item:last-child { border-bottom:none; }
   .recent-left { flex:1; min-width:0; }
-  .recent-title { font-size:15px; font-weight:600; color:#2C2C2E; }
-  .recent-title .sign { margin-right:3px; }
-  .recent-title .sign.expense { color:var(--red); }
-  .recent-title .sign.income { color:var(--green); }
-  .recent-sub { font-size:12px; color:#8E8E93; line-height:1.35; margin-top:2px; }
-  .recent-right { text-align:right; flex-shrink:0; }
-  .recent-date { font-size:10px; color:var(--purple); font-weight:700; }
-  .recent-value { font-size:16px; font-weight:700; color:#6C6C70; }
-  .recent-value.income { color:var(--green); }
-  .recent-status { font-size:10px; color:var(--purple); }
+  .recent-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .recent-title .sign { margin-right: 4px; }
+  .recent-title .sign.expense { color: var(--red); }
+  .recent-title .sign.income { color: var(--green); }
+  .recent-sub { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
+  .recent-right { text-align: right; flex-shrink: 0; }
+  .recent-date { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .recent-value { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .recent-value.income { color: var(--green); }
+  .recent-status { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
-  .empty { text-align:center; color:var(--muted); font-size:13px; padding:16px 0; }
+  /* Empty */
+  .empty {
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    text-align:center; color: var(--muted); font-size: 13px;
+    padding: 22px 0;
+  }
+  .empty svg { color: var(--border); }
 
+  /* Chart */
   .chart-wrap { display:grid; place-items:center; padding:4px 0 8px; position:relative; }
-  .chart-wrap svg { width:100%; max-width:320px; height:auto; }
-  .chart-center { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
-  .chart-center span { font-size:18px; font-weight:700; color:var(--purple); text-align:center; }
-  .legend { margin-top:8px; display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:center; }
-  .legend .item { display:flex; align-items:center; gap:6px; font-size:12px; color:#6C6C70; }
-  .legend .dot { width:10px; height:10px; border-radius:50%; }
+  .chart-wrap svg { width:100%; max-width:280px; height:auto; }
+  .chart-center {
+    position:absolute; inset:0; display:grid; place-items:center;
+    pointer-events:none;
+  }
+  .chart-center span {
+    font-size: 14px; font-weight: 700; color: var(--primary);
+    background: var(--card);
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid var(--border);
+    text-align:center;
+  }
+  .legend {
+    margin-top: 10px; display:flex; flex-wrap:wrap;
+    gap: 8px 14px; justify-content:center;
+  }
+  .legend .item { display:flex; align-items:center; gap:6px; font-size: 12px; color: var(--muted); }
+  .legend .dot { width: 8px; height: 8px; border-radius: 50%; }
 
-  .fab-stack { position:fixed; right:20px; bottom:100px; display:flex; flex-direction:column; gap:12px; z-index:30; }
-  @media (min-width:900px) { .fab-stack { right: calc(50% - 550px + 24px); bottom: 44px; } }
-  .fab { width:52px; height:52px; border-radius:50%; background:var(--purple); color:#fff; border:none; display:grid; place-items:center; font-size:24px; box-shadow:0 4px 12px rgba(91,33,182,0.45); cursor:pointer; }
+  /* FAB */
+  .fab {
+    position:fixed; right:20px; bottom:100px;
+    width: 52px; height: 52px; border-radius: 16px;
+    background: var(--primary); color:#fff; border:none;
+    display:grid; place-items:center;
+    box-shadow: 0 6px 16px rgba(15,76,92,0.35);
+    cursor:pointer; z-index:30;
+  }
+  @media (min-width:900px) { .fab { right: calc(50% - 550px + 24px); bottom: 44px; } }
 
-  .bottom-nav { position:fixed; bottom:0; left:0; right:0; max-width:430px; margin:0 auto; background:#fff; border-top:1px solid #E5E5EA; display:flex; justify-content:space-around; align-items:center; height:60px; z-index:40; }
-  .bottom-nav button { background:none; border:none; color:#8E8E93; cursor:pointer; display:grid; place-items:center; padding:8px 18px; }
-  .bottom-nav button.active { color:var(--purple); }
+  /* Bottom nav */
+  .bottom-nav {
+    position:fixed; bottom:0; left:0; right:0;
+    max-width:430px; margin:0 auto;
+    background:#fff; border-top:1px solid var(--border);
+    display:flex; justify-content:space-around; align-items:center;
+    height: 68px; z-index:40;
+    padding: 0 10px;
+  }
+  @media (min-width:900px) {
+    .bottom-nav { max-width:1100px; border-radius:0 0 24px 24px; }
+  }
+  .bottom-nav button {
+    background:none; border:none; color:var(--muted); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding: 8px 14px; font-family:inherit; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .bottom-nav button.active { color: var(--primary); }
+  .bottom-nav .nav-spacer { width: 68px; }
 
+  /* Screens */
   .screen { display:none; }
   .screen.active { display:block; }
 
-  .inner-screen { position:fixed; inset:0; max-width:430px; margin:0 auto; background:var(--bg); z-index:45; display:none; flex-direction:column; overflow-y:auto; padding-bottom:80px; }
+  /* Inner screen */
+  .inner-screen {
+    position:fixed; inset:0; max-width:430px; margin:0 auto;
+    background: var(--bg); z-index:45; display:none; flex-direction:column;
+    overflow-y:auto; padding-bottom:90px;
+  }
   .inner-screen.open { display:flex; }
   @media (min-width:900px) {
-    .inner-screen { max-width:1100px; border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,0.18); padding-bottom:90px; }
+    .inner-screen { max-width:1100px; border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,0.15); padding-bottom:100px; }
   }
-  .inner-header { background:var(--purple-bg); color:#fff; display:flex; align-items:center; gap:14px; padding:16px 18px; font-size:17px; font-weight:700; position:sticky; top:0; z-index:2; }
-  .inner-header .back { font-size:22px; cursor:pointer; }
-  .inner-body { padding:14px; }
+  .inner-header {
+    background: var(--primary); color:#fff;
+    display:flex; align-items:center; gap:12px;
+    padding: 16px 18px; font-size: 16px; font-weight: 600;
+    position:sticky; top:0; z-index:2;
+  }
+  .inner-header .back { cursor:pointer; display:grid; place-items:center; }
+  .inner-body { padding: 16px; }
   @media (min-width:900px) {
-    .inner-body.two-col { display:grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items:start; }
+    .inner-body.two-col { display:grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items:start; }
   }
 
+  /* Selects */
   .selectors { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
   .selectors select {
-    flex:1; min-width:110px; border:1px solid #E5E5EA; border-radius:10px;
-    padding:10px 12px; font-size:14px; font-weight:600; color:#1C1C1E; background:#fff; font-family:inherit;
+    flex:1; min-width:110px;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-size: 13px; font-weight: 600;
+    color: var(--text); background:#fff; font-family:inherit;
   }
-  .stats-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:6px; }
-  .stat-box { background:#F7F7FA; border-radius:12px; padding:12px; }
-  .stat-box .k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; font-weight:700; }
-  .stat-box .v { font-size:16px; font-weight:700; color:#1C1C1E; margin-top:4px; }
-  .stat-box .v.purple { color:var(--purple); }
-  .stat-box .v.red { color:var(--red); }
-  .stat-box .v.green { color:var(--green); }
-  .stat-box .sub { font-size:11px; color:var(--muted); margin-top:2px; }
 
+  /* Stats */
+  .stats-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top: 4px; }
+  .stat-box {
+    background: #F8FAFC; border-radius: 12px; padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .stat-box .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+  .stat-box .v { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .stat-box .v.primary { color: var(--primary); }
+  .stat-box .v.red { color: var(--red); }
+  .stat-box .v.green { color: var(--green); }
+  .stat-box .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Bar chart */
   .bar-chart { width:100%; height:220px; }
-  .bar-legend { display:flex; gap:16px; justify-content:center; margin-top:8px; font-size:12px; color:#6C6C70; }
+  .bar-legend { display:flex; gap:16px; justify-content:center; margin-top:8px; font-size:12px; color:var(--muted); }
   .bar-legend .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
 
-  .lancamento { position:fixed; inset:0; max-width:430px; margin:0 auto; background:#fff; z-index:50; display:none; flex-direction:column; overflow-y:auto; }
+  /* Lançamento modal */
+  .lancamento {
+    position:fixed; inset:0; max-width:430px; margin:0 auto;
+    background:#fff; z-index:50; display:none; flex-direction:column;
+    overflow-y:auto;
+  }
   .lancamento.open { display:flex; }
   @media (min-width:900px) {
-    .lancamento { max-width:560px; border-radius:20px; top:50%; left:50%; transform:translate(-50%,-50%); bottom:auto; right:auto; height:auto; max-height:90vh; box-shadow:0 20px 60px rgba(0,0,0,0.25); }
+    .lancamento {
+      max-width: 560px; border-radius: 20px;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      bottom: auto; right: auto; height: auto; max-height: 90vh;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+    }
   }
-  .lanc-header { background:var(--purple-bg); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:18px 16px; font-size:17px; font-weight:600; }
-  .lanc-header .close { font-size:24px; cursor:pointer; }
-  .lanc-header .save { font-size:14px; font-weight:700; letter-spacing:0.6px; cursor:pointer; }
-  .lanc-body { padding:18px 16px; }
-  .amount-display { font-size:46px; font-weight:700; color:#1C1C1E; cursor:pointer; letter-spacing:-1px; margin-bottom:10px; }
+  .lanc-header {
+    background: var(--primary); color:#fff;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 18px; font-size: 16px; font-weight: 600;
+  }
+  .lanc-header .close { cursor:pointer; display:grid; place-items:center; }
+  .lanc-header .save { font-size: 13px; font-weight: 700; letter-spacing: 0.6px; cursor:pointer; }
+  .lanc-body { padding: 18px; }
+  .amount-display {
+    font-size: 42px; font-weight: 700; color: var(--text);
+    cursor:pointer; letter-spacing: -1px; margin-bottom: 12px;
+  }
 
-  .radio-row { display:flex; gap:48px; margin:16px 0; }
-  .radio { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; letter-spacing:0.4px; cursor:pointer; }
-  .radio .dot { width:20px; height:20px; border-radius:50%; border:2px solid #8E8E93; display:grid; place-items:center; }
-  .radio.gasto { color:#E63946; }
-  .radio.ganho { color:var(--green); }
-  .radio.active .dot { border-color:var(--purple); }
-  .radio.active .dot::after { content:''; width:10px; height:10px; border-radius:50%; background:var(--purple); }
+  .radio-row { display:flex; gap:36px; margin: 14px 0 18px; }
+  .radio { display:flex; align-items:center; gap:8px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; cursor:pointer; }
+  .radio .dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--muted); display:grid; place-items:center;
+  }
+  .radio.despesa { color: var(--red); }
+  .radio.receita { color: var(--green); }
+  .radio.active .dot { border-color: var(--primary); }
+  .radio.active .dot::after { content:''; width:10px; height:10px; border-radius:50%; background: var(--primary); }
 
-  .field { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid #E5E5EA; cursor:pointer; }
-  .field .f-icon { color:#48484A; width:24px; display:grid; place-items:center; }
-  .field .f-icon.purple { color:var(--purple); }
-  .field .f-text { font-size:16px; font-weight:600; color:#1C1C1E; flex:1; }
-  .field .f-text.placeholder { color:#8E8E93; font-weight:400; }
-  .field input { border:none; outline:none; font-size:16px; font-weight:600; color:#1C1C1E; flex:1; background:transparent; font-family:inherit; }
-  .field input::placeholder { color:#8E8E93; font-weight:400; }
+  .field {
+    display:flex; align-items:center; gap:12px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    cursor:pointer;
+  }
+  .field .f-icon { color: var(--muted); width: 24px; display:grid; place-items:center; }
+  .field .f-icon.primary { color: var(--primary); }
+  .field .f-text { font-size: 15px; font-weight: 600; color: var(--text); flex: 1; }
+  .field .f-text.placeholder { color: var(--muted); font-weight: 400; }
+  .field input {
+    border:none; outline:none; font-size: 15px; font-weight: 600;
+    color: var(--text); flex: 1; background: transparent; font-family: inherit;
+  }
+  .field input::placeholder { color: var(--muted); font-weight: 400; }
 
-  .check-row { display:flex; gap:60px; margin-top:18px; }
-  .check { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#1C1C1E; cursor:pointer; }
-  .check .box { width:20px; height:20px; border:2px solid #8E8E93; border-radius:4px; display:grid; place-items:center; }
-  .check.active .box { background:var(--purple); border-color:var(--purple); }
-  .check.active .box::after { content:''; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .check-row { display:flex; gap:36px; margin-top: 18px; }
+  .check {
+    display:flex; align-items:center; gap:8px; font-size: 13px;
+    font-weight: 600; color: var(--text); cursor:pointer;
+  }
+  .check .box {
+    width: 20px; height: 20px; border: 2px solid var(--muted);
+    border-radius: 5px; display:grid; place-items:center;
+  }
+  .check.active .box { background: var(--primary); border-color: var(--primary); }
+  .check.active .box::after {
+    content:''; width:5px; height:9px; border: solid #fff;
+    border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px);
+  }
 
-  .keypad-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:60; display:none; place-items:center; }
+  /* Keypad */
+  .keypad-overlay {
+    position:fixed; inset:0; background: rgba(15,23,42,0.55);
+    z-index:60; display:none; place-items:center;
+  }
   .keypad-overlay.open { display:grid; }
-  .keypad { background:#fff; border-radius:10px; width:300px; padding:10px 14px 18px; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
-  .keypad .backspace { display:block; margin-left:auto; font-size:20px; color:#1C1C1E; cursor:pointer; padding:6px 8px; font-weight:700; }
-  .keypad-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 8px; margin-top:10px; }
-  .key { background:none; border:none; font-size:24px; font-weight:600; color:#1C1C1E; padding:16px 0; cursor:pointer; border-radius:8px; }
-  .key:active { background:#F2F2F7; }
-  .key.ok { color:var(--purple); font-weight:700; }
+  .keypad {
+    background:#fff; border-radius: 14px; width: 300px;
+    padding: 10px 14px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .keypad .backspace {
+    display:block; margin-left:auto; font-size: 20px;
+    color: var(--muted); cursor:pointer; padding: 6px 8px;
+    background: none; border: none;
+  }
+  .keypad-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 6px 8px; margin-top: 10px; }
+  .key {
+    background: #F8FAFC; border: 1px solid var(--border);
+    font-size: 22px; font-weight: 600; color: var(--text);
+    padding: 14px 0; cursor:pointer; border-radius: 10px; font-family:inherit;
+  }
+  .key:active { background: var(--border); }
+  .key.ok { color: var(--primary); font-weight: 700; background: #E6F0F2; border-color: #C6DCE0; }
 
-  .sheet-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:70; display:none; align-items:flex-end; justify-content:center; }
+  /* Sheets */
+  .sheet-overlay {
+    position:fixed; inset:0; background: rgba(15,23,42,0.55);
+    z-index:70; display:none; align-items:flex-end; justify-content:center;
+  }
   .sheet-overlay.open { display:flex; }
-  .sheet { background:#fff; width:100%; max-width:430px; border-radius:16px 16px 0 0; padding:16px; max-height:70vh; overflow-y:auto; }
+  .sheet {
+    background:#fff; width:100%; max-width:430px;
+    border-radius: 20px 20px 0 0; padding: 18px;
+    max-height: 70vh; overflow-y:auto;
+  }
   @media (min-width:900px) {
     .sheet-overlay { align-items:center; }
-    .sheet { border-radius:16px; max-width:460px; max-height:80vh; }
+    .sheet { border-radius: 16px; max-width: 460px; max-height: 80vh; }
   }
-  .sheet h3 { text-align:center; font-size:16px; margin-bottom:12px; color:#48484A; }
-  .sheet-item { padding:12px 8px; border-bottom:1px solid #F0F0F3; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .sheet h3 { text-align:center; font-size: 15px; margin-bottom: 14px; color: var(--text); font-weight: 700; }
+  .sheet-item {
+    padding: 12px 8px; border-bottom: 1px solid var(--border);
+    cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  }
   .sheet-item:last-child { border-bottom:none; }
-  .sheet-item .name { font-weight:600; font-size:15px; }
-  .sheet-item .del { color:var(--red); font-size:12px; }
-  .sheet-add { display:flex; gap:8px; margin-top:12px; }
-  .sheet-add input { flex:1; border:1px solid #E5E5EA; border-radius:8px; padding:10px; font-size:14px; font-family:inherit; }
-  .sheet-add button { background:var(--purple); color:#fff; border:none; border-radius:8px; padding:0 16px; font-weight:700; cursor:pointer; }
+  .sheet-item .name { font-weight: 600; font-size: 14px; }
+  .sheet-item .del { color: var(--red); font-size: 12px; }
+  .sheet-add { display:flex; gap:8px; margin-top: 12px; }
+  .sheet-add input {
+    flex:1; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; font-size: 14px; font-family:inherit;
+  }
+  .sheet-add button {
+    background: var(--primary); color:#fff; border:none;
+    border-radius: 10px; padding: 0 16px; font-weight: 700; cursor:pointer;
+  }
 
-  .detail-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F0F0F3; font-size:14px; }
-  .detail-row .k { color:var(--muted); }
-  .detail-row .v { font-weight:600; color:#1C1C1E; }
-  .btn-danger { display:block; width:100%; margin-top:14px; background:var(--red); color:#fff; border:none; border-radius:10px; padding:12px; font-weight:700; cursor:pointer; }
-  .btn-purple { display:block; width:100%; margin-top:10px; background:var(--purple); color:#fff; border:none; border-radius:10px; padding:12px; font-weight:700; cursor:pointer; }
-  .btn-ghost { display:block; width:100%; margin-top:10px; background:#fff; color:var(--purple); border:1.5px solid var(--purple); border-radius:10px; padding:12px; font-weight:700; cursor:pointer; }
+  /* Detail rows */
+  .detail-row {
+    display:flex; justify-content:space-between; padding: 10px 0;
+    border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .detail-row .k { color: var(--muted); }
+  .detail-row .v { font-weight: 600; color: var(--text); }
 
-  .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#1C1C1E; color:#fff; padding:10px 18px; border-radius:20px; font-size:13px; z-index:100; opacity:0; transition:opacity .25s; pointer-events:none; }
-  .toast.show { opacity:1; }
+  .btn-danger {
+    display:block; width:100%; margin-top: 14px;
+    background: var(--red); color:#fff; border:none;
+    border-radius: 10px; padding: 12px; font-weight: 700; cursor:pointer;
+  }
+  .btn-primary {
+    display:block; width:100%; margin-top: 10px;
+    background: var(--primary); color:#fff; border:none;
+    border-radius: 10px; padding: 12px; font-weight: 700; cursor:pointer;
+  }
+  .btn-ghost {
+    display:block; width:100%; margin-top: 10px;
+    background:#fff; color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 10px; padding: 12px; font-weight: 700; cursor:pointer;
+  }
 
-  .sync-status { font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
-  .input-block { width:100%; border:1px solid #E5E5EA; border-radius:8px; padding:10px; font-size:14px; font-family:inherit; margin-top:8px; }
-  .btn-row { display:flex; gap:8px; margin-top:10px; }
+  .toast {
+    position:fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color:#fff; padding: 10px 18px;
+    border-radius: 20px; font-size: 13px; z-index: 100;
+    opacity: 0; transition: opacity .25s; pointer-events:none;
+  }
+  .toast.show { opacity: 1; }
+
+  .sync-status { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+  .input-block {
+    width:100%; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; font-size: 14px; font-family:inherit; margin-top: 8px;
+  }
+  .btn-row { display:flex; gap:8px; margin-top: 10px; }
   .btn-row button { flex:1; }
 
-  .cat-list { margin-top:6px; }
-  .cat-row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #F0F0F3; font-size:14px; }
+  /* Category list */
+  .cat-list { margin-top: 6px; }
+  .cat-row {
+    display:flex; align-items:center; gap:10px;
+    padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
   .cat-row:last-child { border-bottom:none; }
-  .cat-row .dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
-  .cat-row .cname { flex:1; font-weight:600; color:#1C1C1E; }
-  .cat-row .cval { font-weight:700; color:#1C1C1E; }
-  .cat-row .cpct { color:var(--muted); font-size:12px; width:56px; text-align:right; }
+  .cat-row .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .cat-row .cname { flex:1; font-weight: 600; color: var(--text); }
+  .cat-row .cval { font-weight: 700; color: var(--text); }
+  .cat-row .cpct { color: var(--muted); font-size: 12px; width: 56px; text-align: right; }
 
   .mini-chart { display:grid; place-items:center; }
-  .mini-chart svg { width:100%; max-width:300px; height:auto; }
+  .mini-chart svg { width:100%; max-width: 280px; height:auto; }
 
-  /* Ranking / variações */
-  .rank-list { margin-top:6px; }
+  /* Ranking */
+  .rank-list { margin-top: 6px; }
   .rank-row {
     display:flex; align-items:center; gap:10px;
-    padding:9px 0; border-bottom:1px solid #F0F0F3; font-size:14px;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px;
   }
   .rank-row:last-child { border-bottom:none; }
-  .rank-pos {
-    width:20px; font-size:11px; font-weight:800; color:var(--muted);
-    text-align:center; flex-shrink:0;
-  }
+  .rank-pos { width: 22px; font-size: 11px; font-weight: 700; color: var(--muted); text-align:center; flex-shrink:0; }
   .rank-main { flex:1; min-width:0; }
-  .rank-name { font-weight:600; color:#1C1C1E; }
-  .rank-bar-bg {
-    height:6px; background:#EFEFF4; border-radius:3px; margin-top:5px; overflow:hidden;
-  }
-  .rank-bar { height:100%; background:var(--purple); border-radius:3px; }
-  .rank-bar.pos { background:var(--red); }
-  .rank-bar.neg { background:var(--green); }
+  .rank-name { font-weight: 600; color: var(--text); }
+  .rank-bar-bg { height: 6px; background: #EEF1F4; border-radius: 3px; margin-top: 5px; overflow:hidden; }
+  .rank-bar { height: 100%; background: var(--primary); border-radius: 3px; }
+  .rank-bar.pos { background: var(--red); }
+  .rank-bar.neg { background: var(--green); }
   .rank-value {
-    text-align:right; font-weight:700; color:#1C1C1E; font-size:13px;
-    flex-shrink:0; min-width:92px;
+    text-align:right; font-weight: 700; color: var(--text); font-size: 13px;
+    flex-shrink: 0; min-width: 92px;
   }
-  .rank-value .delta { font-size:11px; color:var(--muted); font-weight:600; display:block; margin-top:2px; }
-  .rank-value .delta.up { color:var(--red); }
-  .rank-value .delta.down { color:var(--green); }
+  .rank-value .delta { font-size: 11px; color: var(--muted); font-weight: 600; display:block; margin-top: 2px; }
+  .rank-value .delta.up { color: var(--red); }
+  .rank-value .delta.down { color: var(--green); }
 </style>
 </head>
 <body>
@@ -252,9 +463,19 @@
   <!-- ========== HOME ========== -->
   <div class="screen active" id="screen-home">
     <div class="top-bar">
-      <div class="logo"><span>wi</span>serafael</div>
-      <div class="sync-indicator" id="syncIndicator">
-        <span class="dot"></span><span id="syncIndicatorText">sync</span>
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M14 7h7v7"/>
+          </svg>
+        </div>
+        <div class="brand-name">Fluxo</div>
+      </div>
+      <div class="top-actions">
+        <div class="sync-indicator" id="syncIndicator">
+          <span class="dot"></span><span id="syncIndicatorText">sync</span>
+        </div>
       </div>
     </div>
 
@@ -262,68 +483,77 @@
       <div>
         <div class="card">
           <h2 id="mesTitulo">Dezembro</h2>
-          <div class="summary-row"><span class="label">Tinha</span><span class="value" id="sumTinha">R$ 0,00</span></div>
-          <div class="summary-row red"><span class="label">Gastei</span><span class="value" id="sumGastei">R$ 0,00</span></div>
-          <div class="summary-row green"><span class="label">Ganhei</span><span class="value" id="sumGanhei">R$ 0,00</span></div>
+          <div class="summary-row primary"><span class="label">Saldo inicial</span><span class="value" id="sumTinha">R$ 0,00</span></div>
+          <div class="summary-row red"><span class="label">Despesas</span><span class="value" id="sumGastei">R$ 0,00</span></div>
+          <div class="summary-row green"><span class="label">Receitas</span><span class="value" id="sumGanhei">R$ 0,00</span></div>
           <div class="divider"></div>
-          <div class="summary-row"><span class="label">Sobrou</span><span class="value" id="sumSobrou">R$ 0,00</span></div>
+          <div class="summary-row"><span class="label">Saldo</span><span class="value" id="sumSobrou">R$ 0,00</span></div>
         </div>
 
         <div class="card">
-          <h2>Contas</h2>
-          <div id="contasList"></div>
-          <a class="see-all" id="verContas">VER TODAS</a>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2>Para onde vai meu dinheiro?</h2>
+          <h2>Gastos por categoria</h2>
           <div class="chart-wrap">
             <svg id="donut" viewBox="0 0 200 200"></svg>
             <div class="chart-center"><span id="chartMonth">Dezembro</span></div>
           </div>
           <div class="legend" id="chartLegend"></div>
-          <a class="see-all" id="verDetalhe">VER DETALHE</a>
+          <a class="see-all" id="verDetalhe">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Análise detalhada
+          </a>
         </div>
 
         <div class="card">
-          <h2>Recentes</h2>
+          <h2>Carteiras</h2>
+          <div id="contasList"></div>
+          <a class="see-all" id="verContas">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Ver todas
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Atividade recente</h2>
           <div id="recentesList"></div>
-          <a class="see-all" id="verRecentes">VER TODOS</a>
+          <a class="see-all" id="verRecentes">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Ver todos
+          </a>
         </div>
       </div>
     </div>
 
-    <div class="fab-stack">
-      <button class="fab" id="fabAdd" title="Novo lançamento">+</button>
-    </div>
+    <button class="fab" id="fabAdd" title="Novo registro">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
   </div>
 
   <!-- ========== TODOS LANÇAMENTOS ========== -->
   <div class="screen" id="screen-recentes">
-    <div class="top-bar" style="justify-content:flex-start;gap:8px">
-      <div class="icon-btn" id="backHome1" style="width:34px;height:34px;display:grid;place-items:center;color:var(--muted);cursor:pointer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      </div>
-      <div class="logo" style="font-size:18px">Todos os lançamentos</div>
+    <div class="top-bar" style="justify-content:flex-start;gap:10px">
+      <button class="icon-btn" id="backHome1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="brand-name" style="font-size:17px">Todos os registros</div>
     </div>
     <div class="card" style="margin-top:8px"><div id="todosList"></div></div>
   </div>
 
-  <!-- ========== CONTAS ========== -->
+  <!-- ========== CARTEIRAS ========== -->
   <div class="screen" id="screen-contas">
-    <div class="top-bar" style="justify-content:flex-start;gap:8px">
-      <div class="icon-btn" id="backHome2" style="width:34px;height:34px;display:grid;place-items:center;color:var(--muted);cursor:pointer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      </div>
-      <div class="logo" style="font-size:18px">Contas</div>
+    <div class="top-bar" style="justify-content:flex-start;gap:10px">
+      <button class="icon-btn" id="backHome2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="brand-name" style="font-size:17px">Carteiras</div>
     </div>
     <div class="card" style="margin-top:8px">
       <div id="todasContasList"></div>
       <div class="sheet-add" style="margin-top:14px">
-        <input id="novaContaNome" placeholder="Nova conta..." />
-        <input id="novaContaSaldo" placeholder="Saldo inicial (ex: 100,00)" style="max-width:150px" />
+        <input id="novaContaNome" placeholder="Nova carteira..." />
+        <input id="novaContaSaldo" placeholder="Saldo inicial" style="max-width:130px" />
         <button id="addContaBtn">+</button>
       </div>
     </div>
@@ -331,30 +561,30 @@
 
   <!-- ========== CONFIG ========== -->
   <div class="screen" id="screen-config">
-    <div class="top-bar" style="justify-content:flex-start;gap:8px">
-      <div class="icon-btn" id="backHome3" style="width:34px;height:34px;display:grid;place-items:center;color:var(--muted);cursor:pointer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      </div>
-      <div class="logo" style="font-size:18px">Configurações</div>
+    <div class="top-bar" style="justify-content:flex-start;gap:10px">
+      <button class="icon-btn" id="backHome3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="brand-name" style="font-size:17px">Configurações</div>
     </div>
 
     <div class="card" style="margin-top:8px">
-      <h2>Saldo inicial do mês (Tinha)</h2>
+      <h2>Saldo inicial do mês</h2>
       <div style="display:flex;gap:8px;margin-top:8px">
         <input id="tinhaInput" placeholder="0,00" class="input-block" style="margin-top:0;flex:1" />
-        <button id="tinhaBtn" style="background:var(--purple);color:#fff;border:none;border-radius:8px;padding:0 16px;font-weight:700">Salvar</button>
+        <button id="tinhaBtn" style="background:var(--primary);color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:700;cursor:pointer">Salvar</button>
       </div>
-      <p style="font-size:12px;color:var(--muted);margin-top:8px">Valor que você já tinha no início do mês atual.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Valor disponível no início do mês atual.</p>
     </div>
 
     <div class="card">
-      <h2>Sincronizar dados (JSON via URL)</h2>
+      <h2>Sincronização em nuvem (JSON via URL)</h2>
       <p style="font-size:12px;color:var(--muted);margin-bottom:4px">
-        Informe a URL de um arquivo JSON (ex.: GitHub Gist raw, GitHub Pages) com o formato exportado abaixo. Ao importar, os dados são mesclados por <code>id</code>.
+        Informe a URL de um arquivo JSON (ex.: GitHub Gist raw, GitHub Pages). Ao importar, os dados são mesclados por <code>id</code>.
       </p>
       <input id="syncUrl" class="input-block" placeholder="https://exemplo.com/dados.json" />
       <div class="btn-row">
-        <button class="btn-purple" id="btnSyncNow">Importar agora</button>
+        <button class="btn-primary" id="btnSyncNow">Importar agora</button>
         <button class="btn-ghost" id="btnAutoSync">Auto-sync: OFF</button>
       </div>
       <div class="sync-status" id="syncStatus">Nunca sincronizado</div>
@@ -371,19 +601,24 @@
     </div>
   </div>
 
-  <!-- Bottom nav -->
+  <!-- Bottom nav: 3 abas + FAB central -->
   <nav class="bottom-nav">
-    <button class="active" data-tab="home" title="Home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
+    <button class="active" data-tab="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Início</span>
     </button>
-    <button data-tab="recentes" title="Lançamentos">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    <button data-tab="recentes">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>Registros</span>
     </button>
-    <button data-tab="contas" title="Contas">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+    <div class="nav-spacer"></div>
+    <button data-tab="contas">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Carteiras</span>
     </button>
-    <button data-tab="config" title="Config">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-2-3.4-2.4 1a7.9 7.9 0 0 0-1.7-1l-.4-2.6h-3.8l-.4 2.6a7.9 7.9 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7.9 7.9 0 0 0 1.7 1l.4 2.6h3.8l.4-2.6a7.9 7.9 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    <button data-tab="config">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Ajustes</span>
     </button>
   </nav>
 </div>
@@ -391,8 +626,10 @@
 <!-- ========== TELA DETALHE ========== -->
 <div class="inner-screen" id="screen-detalhe">
   <div class="inner-header">
-    <span class="back" id="detalheBack">✕</span>
-    <span>Detalhe — Para onde vai meu dinheiro?</span>
+    <span class="back" id="detalheBack">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </span>
+    <span>Análise detalhada</span>
   </div>
   <div class="inner-body two-col">
     <div>
@@ -431,8 +668,8 @@
         <h2>Visão anual — <span id="detAnoLabel"></span></h2>
         <svg class="bar-chart" id="detBarChart" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="bar-legend">
-          <span><span class="dot" style="background:#E63946"></span>Gastos</span>
-          <span><span class="dot" style="background:#10B981"></span>Ganhos</span>
+          <span><span class="dot" style="background:#C0392B"></span>Despesas</span>
+          <span><span class="dot" style="background:#2E7D32"></span>Receitas</span>
         </div>
         <div class="stats-grid" id="detYearStats" style="margin-top:14px"></div>
       </div>
@@ -440,46 +677,48 @@
   </div>
 </div>
 
-<!-- ========== LANÇAMENTO ========== -->
+<!-- ========== NOVO REGISTRO ========== -->
 <div class="lancamento" id="lancamento">
   <div class="lanc-header">
-    <span class="close" id="closeLanc">✕</span>
-    <span>Lançamento</span>
+    <span class="close" id="closeLanc">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </span>
+    <span id="lancTitle">Novo registro</span>
     <span class="save" id="saveLanc">SALVAR</span>
   </div>
   <div class="lanc-body">
     <div class="amount-display" id="amountDisplay">R$ 0,00</div>
     <div class="radio-row">
-      <div class="radio gasto active" data-tipo="gasto"><span class="dot"></span> GASTO</div>
-      <div class="radio ganho" data-tipo="ganho"><span class="dot"></span> GANHO</div>
+      <div class="radio despesa active" data-tipo="gasto"><span class="dot"></span> DESPESA</div>
+      <div class="radio receita" data-tipo="ganho"><span class="dot"></span> RECEITA</div>
     </div>
     <div class="field" id="fieldCategoria">
       <span class="f-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.82 0l7-7a2 2 0 0 0 0-2.84zM7 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
       </span>
       <span class="f-text placeholder" id="categoriaText">Categoria</span>
     </div>
     <div class="field" id="fieldConta">
       <span class="f-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v2H4zm2-4h12v2H6zm-4 8h20v6H2z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
       </span>
-      <span class="f-text placeholder" id="contaText">Conta</span>
+      <span class="f-text placeholder" id="contaText">Carteira</span>
     </div>
     <div class="field">
-      <span class="f-icon purple">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+      <span class="f-icon primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
       </span>
       <input type="date" id="dataInput" />
     </div>
     <div class="field">
-      <span class="f-icon purple">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <span class="f-icon primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
       </span>
-      <input id="descricaoInput" placeholder="Descrição" />
+      <input id="descricaoInput" placeholder="Descrição (opcional)" />
     </div>
     <div class="check-row">
-      <div class="check active" id="checkPago"><span class="box"></span> Pago</div>
-      <div class="check" id="checkRepete"><span class="box"></span> Repete</div>
+      <div class="check active" id="checkPago"><span class="box"></span> Confirmado</div>
+      <div class="check" id="checkRepete"><span class="box"></span> Recorrente</div>
     </div>
   </div>
 </div>
@@ -487,7 +726,9 @@
 <!-- Keypad -->
 <div class="keypad-overlay" id="keypadOverlay">
   <div class="keypad">
-    <span class="backspace" id="backspace">⌫</span>
+    <button class="backspace" id="backspace" title="Apagar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+    </button>
     <div class="keypad-grid">
       <button class="key">7</button><button class="key">8</button><button class="key">9</button>
       <button class="key">4</button><button class="key">5</button><button class="key">6</button>
@@ -506,18 +747,18 @@
 /* ============================================================
    ESTADO / STORAGE
    ============================================================ */
-const STORAGE_KEY = 'wiserael_v2';
+const STORAGE_KEY = 'fluxo_v1';
 
 const DEFAULT_STATE = {
   contas: [
-    { id: 'c1', nome: 'Cartao', saldoInicial: 0 },
-    { id: 'c2', nome: 'Cartao ML', saldoInicial: 0 },
-    { id: 'c3', nome: 'CcInter', saldoInicial: 0 },
-    { id: 'c4', nome: 'Ifod', saldoInicial: 0 },
-    { id: 'c5', nome: 'IfoodHO', saldoInicial: 0 },
-    { id: 'c6', nome: 'MercadoPago', saldoInicial: 0 }
+    { id: 'c1', nome: 'Cartão crédito', saldoInicial: 0 },
+    { id: 'c2', nome: 'Cartão virtual', saldoInicial: 0 },
+    { id: 'c3', nome: 'Conta corrente', saldoInicial: 0 },
+    { id: 'c4', nome: 'Conta digital', saldoInicial: 0 },
+    { id: 'c5', nome: 'Carteira física', saldoInicial: 0 },
+    { id: 'c6', nome: 'Poupança', saldoInicial: 0 }
   ],
-  categorias: ['Comida','Mercado','Casa','Presentes','Academia','Lazer','Veiculo','Diarista','Mãe','Poupança','Outros','Salário','Freela'],
+  categorias: ['Alimentação','Mercado','Moradia','Presentes','Academia','Lazer','Transporte','Serviços','Família','Investimentos','Outros','Salário','Freelance'],
   lancamentos: [],
   tinha: 0,
   tinhaPorMes: {},
@@ -550,7 +791,8 @@ const fmtBRL = n => 'R$ ' + (Number(n)||0).toLocaleString('pt-BR', { minimumFrac
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MESES_ABR = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const PALETTE = ['#C2185B','#FF6F00','#FDD835','#558B2F','#A0522D','#AD1457','#E65100','#FBC02D','#33691E','#8D6E63','#880E4F','#6A1B9A','#00838F','#3949AB','#00897B'];
+/* Paleta própria — evita sequência do app original */
+const PALETTE = ['#0F4C5C','#C77D2B','#6B7F3A','#A64B2A','#4A6FA5','#8E5A9E','#3F7D7A','#B7791F','#5C6B73','#7A8B4F','#9C4A4A','#2F6690','#7B8794','#4F6D7A','#8A6F4A'];
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -620,15 +862,18 @@ function renderHome() {
   document.getElementById('chartMonth').textContent = mesNome;
 
   const contasEl = document.getElementById('contasList');
-  if (!state.contas.length) contasEl.innerHTML = '<div class="empty">Nenhuma conta cadastrada</div>';
-  else contasEl.innerHTML = state.contas.slice(0,6).map(c => `
-    <div class="summary-row"><span class="label">${c.nome}</span><span class="value">${fmtBRL(saldoConta(c))}</span></div>
-  `).join('');
+  if (!state.contas.length) {
+    contasEl.innerHTML = emptyState('Nenhuma carteira cadastrada');
+  } else {
+    contasEl.innerHTML = state.contas.slice(0,6).map(c => `
+      <div class="summary-row"><span class="label">${c.nome}</span><span class="value">${fmtBRL(saldoConta(c))}</span></div>
+    `).join('');
+  }
 
   const mes = lancamentosDoMes(y, m).slice().sort((a,b) =>
     (b.data||'').localeCompare(a.data||'') || (b.criadoEm||0)-(a.criadoEm||0));
   const recEl = document.getElementById('recentesList');
-  if (!mes.length) recEl.innerHTML = '<div class="empty">Nenhum lançamento neste mês</div>';
+  if (!mes.length) recEl.innerHTML = emptyState('Nenhum registro neste mês');
   else {
     recEl.innerHTML = mes.slice(0,5).map(renderRecentItem).join('');
     recEl.querySelectorAll('.recent-item').forEach(el => el.addEventListener('click', () => openDetail(el.dataset.id)));
@@ -638,12 +883,21 @@ function renderHome() {
   updateSyncIndicator();
 }
 
+function emptyState(text) {
+  return `<div class="empty">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/>
+    </svg>
+    <span>${text}</span>
+  </div>`;
+}
+
 function renderRecentItem(l) {
-  const sign = l.tipo === 'gasto' ? '-' : '+';
+  const sign = l.tipo === 'gasto' ? '−' : '+';
   const cls = l.tipo === 'gasto' ? 'expense' : 'income';
   const [y,m,d] = (l.data||todayISO()).split('-');
-  const dateStr = `${d} ${MESES[parseInt(m,10)-1].slice(0,3).toUpperCase()} ${y.slice(2)}`;
-  const sub = [l.contaNome, l.descricao].filter(Boolean).join('<br/>');
+  const dateStr = `${d} ${MESES_ABR[parseInt(m,10)-1]} ${y.slice(2)}`;
+  const sub = [l.contaNome, l.descricao].filter(Boolean).join(' · ');
   return `
     <div class="recent-item" data-id="${l.id}">
       <div class="recent-left">
@@ -653,55 +907,39 @@ function renderRecentItem(l) {
       <div class="recent-right">
         <div class="recent-date">${dateStr}</div>
         <div class="recent-value ${l.tipo==='ganho'?'income':''}">${fmtBRL(l.valor)}</div>
-        <div class="recent-status">${l.pago ? 'paga':'pendente'}</div>
+        <div class="recent-status">${l.pago ? 'confirmado':'pendente'}</div>
       </div>
     </div>`;
 }
 
 function renderDonut(svgId, legendId, y, m, mesNome) {
-  const svg = document.getElementById(svgId);
-  const legend = document.getElementById(legendId);
   const gastos = lancamentosDoMes(y, m).filter(l => l.tipo === 'gasto');
-  const total = gastos.reduce((s,l)=>s+Number(l.valor||0),0);
-  if (total <= 0) {
-    svg.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="#E5E5EA" stroke-width="34"/>`;
-    if (legend) legend.innerHTML = '';
-    return [];
+  const arr = renderDonutFromGastos(svgId, gastos);
+  const legend = document.getElementById(legendId);
+  if (legend) {
+    if (!arr.length) legend.innerHTML = '';
+    else legend.innerHTML = arr.slice(0,6).map((s,i) => `
+      <div class="item"><span class="dot" style="background:${PALETTE[i%PALETTE.length]}"></span><span>${s.nome} · ${s.pct.toFixed(1)}%</span></div>
+    `).join('');
   }
-  const porCat = {};
-  gastos.forEach(l => { const k = l.categoria || 'Outros'; porCat[k] = (porCat[k]||0) + Number(l.valor||0); });
-  const arr = Object.entries(porCat).map(([nome, valor]) => ({ nome, valor, pct: valor/total*100 })).sort((a,b)=>b.valor-a.valor);
-  const R = 70, C = 2*Math.PI*R;
-  let off = 0, html = '';
-  arr.forEach((s,i) => {
-    const len = (s.pct/100)*C;
-    html += `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="34"
-      stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;
-    off += len;
-  });
-  svg.innerHTML = html;
-  if (legend) legend.innerHTML = arr.slice(0,8).map((s,i) => `
-    <div class="item"><span class="dot" style="background:${PALETTE[i%PALETTE.length]}"></span><span>${s.nome} — ${s.pct.toFixed(1)}%</span></div>
-  `).join('');
   return arr;
 }
 
-/* Donut a partir de uma lista de gastos (para "Todos os meses") */
-function renderDonutFromGastos(svgId, gastos, label) {
+function renderDonutFromGastos(svgId, gastos) {
   const svg = document.getElementById(svgId);
   const total = gastos.reduce((s,l)=>s+Number(l.valor||0),0);
   if (total <= 0) {
-    svg.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="#E5E5EA" stroke-width="34"/>`;
+    svg.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="#E4E7EB" stroke-width="28"/>`;
     return [];
   }
   const porCat = {};
   gastos.forEach(l => { const k = l.categoria || 'Outros'; porCat[k] = (porCat[k]||0) + Number(l.valor||0); });
   const arr = Object.entries(porCat).map(([nome, valor]) => ({ nome, valor, pct: valor/total*100 })).sort((a,b)=>b.valor-a.valor);
-  const R = 70, C = 2*Math.PI*R;
+  const R = 70, C = 2*Math.PI*R, STROKE = 28;
   let off = 0, html = '';
   arr.forEach((s,i) => {
     const len = (s.pct/100)*C;
-    html += `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="34"
+    html += `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="${STROKE}"
       stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;
     off += len;
   });
@@ -710,17 +948,17 @@ function renderDonutFromGastos(svgId, gastos, label) {
 }
 
 /* ============================================================
-   LISTAS / CONTAS
+   LISTAS / CARTEIRAS
    ============================================================ */
 function renderTodasContas() {
   const el = document.getElementById('todasContasList');
-  if (!state.contas.length) { el.innerHTML = '<div class="empty">Nenhuma conta</div>'; return; }
+  if (!state.contas.length) { el.innerHTML = emptyState('Nenhuma carteira'); return; }
   el.innerHTML = state.contas.map(c => `
     <div class="sheet-item" data-conta="${c.id}">
       <div><div class="name">${c.nome}</div>
         <div style="font-size:12px;color:var(--muted)">Saldo inicial: ${fmtBRL(c.saldoInicial)}</div></div>
       <div style="text-align:right">
-        <div style="font-weight:700;color:var(--purple)">${fmtBRL(saldoConta(c))}</div>
+        <div style="font-weight:700;color:var(--primary)">${fmtBRL(saldoConta(c))}</div>
         <span class="del" data-delconta="${c.id}">excluir</span>
       </div>
     </div>`).join('');
@@ -728,9 +966,9 @@ function renderTodasContas() {
     elDel.addEventListener('click', e => {
       e.stopPropagation();
       const id = elDel.dataset.delconta;
-      if (confirm('Excluir esta conta? Os lançamentos ligados a ela continuam, mas sem conta.')) {
+      if (confirm('Excluir esta carteira? Os registros ligados a ela continuam, mas sem carteira.')) {
         state.contas = state.contas.filter(c => c.id !== id);
-        saveState(); renderTodasContas(); renderHome(); toast('Conta excluída');
+        saveState(); renderTodasContas(); renderHome(); toast('Carteira excluída');
       }
     });
   });
@@ -739,7 +977,7 @@ function renderTodosLancamentos() {
   const el = document.getElementById('todosList');
   const todos = state.lancamentos.slice().sort((a,b) =>
     (b.data||'').localeCompare(a.data||'') || (b.criadoEm||0)-(a.criadoEm||0));
-  if (!todos.length) { el.innerHTML = '<div class="empty">Nenhum lançamento ainda</div>'; return; }
+  if (!todos.length) { el.innerHTML = emptyState('Nenhum registro ainda'); return; }
   el.innerHTML = todos.map(renderRecentItem).join('');
   el.querySelectorAll('.recent-item').forEach(item => item.addEventListener('click', () => openDetail(item.dataset.id)));
 }
@@ -775,7 +1013,6 @@ document.getElementById('backHome3').addEventListener('click', () => showScreen(
 const screenDetalhe = document.getElementById('screen-detalhe');
 const detMes = document.getElementById('detMes');
 const detAno = document.getElementById('detAno');
-
 const ALL_MONTHS_VALUE = 'all';
 
 function openDetalhe() {
@@ -799,52 +1036,42 @@ function refreshDetalhe() {
   const y = parseInt(detAno.value, 10);
   const mesVal = detMes.value;
   const isAll = mesVal === ALL_MONTHS_VALUE;
-
-  if (isAll) {
-    renderDetalheAno(y);
-  } else {
-    const m = parseInt(mesVal, 10);
-    renderDetalheMes(y, m);
-  }
+  if (isAll) renderDetalheAno(y);
+  else renderDetalheMes(y, parseInt(mesVal, 10));
   renderBarChart(y, isAll ? null : parseInt(mesVal, 10));
   renderYearStats(y);
 }
 
-/* ---------- MÊS ESPECÍFICO ---------- */
 function renderDetalheMes(y, m) {
   const mesNome = MESES[m];
   document.getElementById('detDonutCenter').textContent = mesNome;
   document.getElementById('detStatsTitle').textContent = `Estatísticas — ${mesNome} ${y}`;
-  document.getElementById('detTopTitle').textContent = `Top 5 categorias com mais gastos — ${mesNome}`;
+  document.getElementById('detTopTitle').textContent = `Top 5 categorias — ${mesNome}`;
   document.getElementById('detVarTitle').textContent = `Top 5 variações vs. mês anterior`;
-
   const gastos = lancamentosDoMes(y, m).filter(l => l.tipo === 'gasto');
-  const arr = renderDonutFromGastos('detDonut', gastos, mesNome);
+  const arr = renderDonutFromGastos('detDonut', gastos);
   renderDetCatList(arr);
   renderDetStats(y, m);
   renderTopGastosFromList(gastos, 'detTopGastos');
   renderVariacoesMes(y, m);
 }
 
-/* ---------- TODOS OS MESES (ANO) ---------- */
 function renderDetalheAno(y) {
   document.getElementById('detDonutCenter').textContent = String(y);
   document.getElementById('detStatsTitle').textContent = `Estatísticas — Ano ${y}`;
-  document.getElementById('detTopTitle').textContent = `Top 5 categorias com mais gastos — ${y}`;
+  document.getElementById('detTopTitle').textContent = `Top 5 categorias — ${y}`;
   document.getElementById('detVarTitle').textContent = `Top 5 variações vs. ano anterior`;
-
   const gastosAno = lancamentosDoAno(y).filter(l => l.tipo === 'gasto');
-  const arr = renderDonutFromGastos('detDonut', gastosAno, String(y));
+  const arr = renderDonutFromGastos('detDonut', gastosAno);
   renderDetCatList(arr);
   renderDetStatsAno(y);
   renderTopGastosFromList(gastosAno, 'detTopGastos');
   renderVariacoesAno(y);
 }
 
-/* ---------- LISTA DE CATEGORIAS (donut) ---------- */
 function renderDetCatList(arr) {
   const el = document.getElementById('detCatList');
-  if (!arr || !arr.length) { el.innerHTML = '<div class="empty">Sem gastos no período</div>'; return; }
+  if (!arr || !arr.length) { el.innerHTML = emptyState('Sem gastos no período'); return; }
   el.innerHTML = arr.map((s,i) => `
     <div class="cat-row">
       <span class="dot" style="background:${PALETTE[i%PALETTE.length]}"></span>
@@ -854,7 +1081,6 @@ function renderDetCatList(arr) {
     </div>`).join('');
 }
 
-/* ---------- ESTATÍSTICAS DO MÊS ---------- */
 function renderDetStats(y, m) {
   const mes = lancamentosDoMes(y, m);
   const gastos = mes.filter(l => l.tipo === 'gasto');
@@ -868,37 +1094,34 @@ function renderDetStats(y, m) {
   const porCat = {};
   gastos.forEach(l => { const k = l.categoria||'Outros'; porCat[k]=(porCat[k]||0)+Number(l.valor||0); });
   const top = Object.entries(porCat).sort((a,b)=>b[1]-a[1])[0];
-
   let prevY = y, prevM = m-1; if (prevM < 0) { prevM = 11; prevY--; }
   const gastoPrev = somarTipo(lancamentosDoMes(prevY, prevM), 'gasto');
   let variacao = null;
   if (gastoPrev > 0) variacao = ((totalG - gastoPrev) / gastoPrev) * 100;
-
   document.getElementById('detStats').innerHTML = `
-    <div class="stat-box"><div class="k">Gasto total</div><div class="v red">${fmtBRL(totalG)}</div>
-      <div class="sub">${gastos.length} lançamento(s)</div></div>
-    <div class="stat-box"><div class="k">Ganho total</div><div class="v green">${fmtBRL(totalGa)}</div>
-      <div class="sub">${ganhos.length} lançamento(s)</div></div>
+    <div class="stat-box"><div class="k">Despesa total</div><div class="v red">${fmtBRL(totalG)}</div>
+      <div class="sub">${gastos.length} registro(s)</div></div>
+    <div class="stat-box"><div class="k">Receita total</div><div class="v green">${fmtBRL(totalGa)}</div>
+      <div class="sub">${ganhos.length} registro(s)</div></div>
     <div class="stat-box"><div class="k">Média diária</div><div class="v">${fmtBRL(mediaDiaria)}</div>
       <div class="sub">${diasNoMes} dias no mês</div></div>
-    <div class="stat-box"><div class="k">Maior gasto</div><div class="v">${maior ? fmtBRL(maior.valor) : '—'}</div>
+    <div class="stat-box"><div class="k">Maior despesa</div><div class="v">${maior ? fmtBRL(maior.valor) : '—'}</div>
       <div class="sub">${maior ? (maior.categoria||'') : 'sem dados'}</div></div>
-    <div class="stat-box"><div class="k">Categoria top</div><div class="v purple">${top ? top[0] : '—'}</div>
+    <div class="stat-box"><div class="k">Categoria top</div><div class="v primary">${top ? top[0] : '—'}</div>
       <div class="sub">${top ? fmtBRL(top[1]) : 'sem dados'}</div></div>
     <div class="stat-box"><div class="k">Vs. mês anterior</div>
       <div class="v ${variacao === null ? '' : variacao > 0 ? 'red' : 'green'}">
         ${variacao === null ? '—' : (variacao > 0 ? '+' : '') + variacao.toFixed(1) + '%'}
       </div>
       <div class="sub">${gastoPrev > 0 ? 'mês ant.: ' + fmtBRL(gastoPrev) : 'sem base'}</div></div>
-    <div class="stat-box"><div class="k">Lançamentos</div><div class="v">${qtd}</div>
+    <div class="stat-box"><div class="k">Registros</div><div class="v">${qtd}</div>
       <div class="sub">no mês</div></div>
     <div class="stat-box"><div class="k">Saldo do mês</div>
       <div class="v ${ (tinhaDoMes(y,m)+totalGa-totalG) >= 0 ? 'green' : 'red' }">${fmtBRL(tinhaDoMes(y,m)+totalGa-totalG)}</div>
-      <div class="sub">Tinha + Ganhei − Gastei</div></div>
+      <div class="sub">Saldo inicial + Receitas − Despesas</div></div>
   `;
 }
 
-/* ---------- ESTATÍSTICAS DO ANO ---------- */
 function renderDetStatsAno(y) {
   const list = lancamentosDoAno(y);
   const gastos = list.filter(l => l.tipo === 'gasto');
@@ -909,51 +1132,45 @@ function renderDetStatsAno(y) {
   const maior = gastos.reduce((max,l) => Number(l.valor) > Number(max?.valor||0) ? l : max, null);
   const mesesAtivos = new Set(list.map(l => (l.data||'').slice(0,7))).size;
   const mediaMensal = mesesAtivos > 0 ? totalG / mesesAtivos : 0;
-
   const porCat = {};
   gastos.forEach(l => { const k = l.categoria||'Outros'; porCat[k]=(porCat[k]||0)+Number(l.valor||0); });
   const top = Object.entries(porCat).sort((a,b)=>b[1]-a[1])[0];
-
   const gastoAnoAnterior = somarTipo(lancamentosDoAno(y-1), 'gasto');
   let variacao = null;
   if (gastoAnoAnterior > 0) variacao = ((totalG - gastoAnoAnterior) / gastoAnoAnterior) * 100;
-
   document.getElementById('detStats').innerHTML = `
-    <div class="stat-box"><div class="k">Gasto total</div><div class="v red">${fmtBRL(totalG)}</div>
-      <div class="sub">${gastos.length} lançamento(s)</div></div>
-    <div class="stat-box"><div class="k">Ganho total</div><div class="v green">${fmtBRL(totalGa)}</div>
-      <div class="sub">${ganhos.length} lançamento(s)</div></div>
+    <div class="stat-box"><div class="k">Despesa total</div><div class="v red">${fmtBRL(totalG)}</div>
+      <div class="sub">${gastos.length} registro(s)</div></div>
+    <div class="stat-box"><div class="k">Receita total</div><div class="v green">${fmtBRL(totalGa)}</div>
+      <div class="sub">${ganhos.length} registro(s)</div></div>
     <div class="stat-box"><div class="k">Média mensal</div><div class="v">${fmtBRL(mediaMensal)}</div>
       <div class="sub">${mesesAtivos} mês(es) com dados</div></div>
-    <div class="stat-box"><div class="k">Maior gasto</div><div class="v">${maior ? fmtBRL(maior.valor) : '—'}</div>
+    <div class="stat-box"><div class="k">Maior despesa</div><div class="v">${maior ? fmtBRL(maior.valor) : '—'}</div>
       <div class="sub">${maior ? (maior.categoria||'') : 'sem dados'}</div></div>
-    <div class="stat-box"><div class="k">Categoria top</div><div class="v purple">${top ? top[0] : '—'}</div>
+    <div class="stat-box"><div class="k">Categoria top</div><div class="v primary">${top ? top[0] : '—'}</div>
       <div class="sub">${top ? fmtBRL(top[1]) : 'sem dados'}</div></div>
     <div class="stat-box"><div class="k">Vs. ano anterior</div>
       <div class="v ${variacao === null ? '' : variacao > 0 ? 'red' : 'green'}">
         ${variacao === null ? '—' : (variacao > 0 ? '+' : '') + variacao.toFixed(1) + '%'}
       </div>
       <div class="sub">${gastoAnoAnterior > 0 ? 'ano ant.: ' + fmtBRL(gastoAnoAnterior) : 'sem base'}</div></div>
-    <div class="stat-box"><div class="k">Lançamentos</div><div class="v">${qtd}</div>
+    <div class="stat-box"><div class="k">Registros</div><div class="v">${qtd}</div>
       <div class="sub">no ano</div></div>
     <div class="stat-box"><div class="k">Saldo do ano</div>
       <div class="v ${ (totalGa-totalG) >= 0 ? 'green' : 'red' }">${fmtBRL(totalGa-totalG)}</div>
-      <div class="sub">Ganhei − Gastei</div></div>
+      <div class="sub">Receitas − Despesas</div></div>
   `;
 }
 
-/* ---------- TOP 5 CATEGORIAS (a partir de lista de gastos) ---------- */
 function renderTopGastosFromList(gastos, containerId) {
   const el = document.getElementById(containerId);
-  if (!gastos.length) { el.innerHTML = '<div class="empty">Sem gastos no período</div>'; return; }
-
+  if (!gastos.length) { el.innerHTML = emptyState('Sem gastos no período'); return; }
   const porCat = {};
   gastos.forEach(l => { const k = l.categoria||'Outros'; porCat[k]=(porCat[k]||0)+Number(l.valor||0); });
   const arr = Object.entries(porCat).map(([nome, valor]) => ({ nome, valor })).sort((a,b)=>b.valor-a.valor);
   const max = arr[0]?.valor || 1;
   const top5 = arr.slice(0,5);
   const totalG = gastos.reduce((s,l)=>s+Number(l.valor||0),0);
-
   el.innerHTML = top5.map((it, i) => {
     const pct = ((it.valor / max) * 100).toFixed(1);
     const share = ((it.valor / totalG) * 100).toFixed(1);
@@ -969,10 +1186,8 @@ function renderTopGastosFromList(gastos, containerId) {
   }).join('');
 }
 
-/* ---------- TOP 5 VARIAÇÕES: MÊS vs MÊS ANTERIOR ---------- */
 function renderVariacoesMes(y, m) {
   let prevY = y, prevM = m-1; if (prevM < 0) { prevM = 11; prevY--; }
-
   const catMes = {};
   lancamentosDoMes(y, m).filter(l => l.tipo === 'gasto').forEach(l => {
     const k = l.categoria||'Outros'; catMes[k]=(catMes[k]||0)+Number(l.valor||0);
@@ -981,8 +1196,6 @@ function renderVariacoesMes(y, m) {
   lancamentosDoMes(prevY, prevM).filter(l => l.tipo === 'gasto').forEach(l => {
     const k = l.categoria||'Outros'; catPrev[k]=(catPrev[k]||0)+Number(l.valor||0);
   });
-
-  // universo de categorias com algum valor em qualquer dos dois meses
   const cats = new Set([...Object.keys(catMes), ...Object.keys(catPrev)]);
   const arr = [];
   cats.forEach(cat => {
@@ -990,21 +1203,14 @@ function renderVariacoesMes(y, m) {
     const prev = catPrev[cat] || 0;
     const delta = atual - prev;
     if (delta === 0) return;
-    // se prev == 0 e atual > 0 → variação "infinita" mas exibimos o valor
     let pct = null;
     if (prev > 0) pct = (delta / prev) * 100;
     arr.push({ nome: cat, atual, prev, delta, pct });
   });
-  // ordena pela magnitude do delta absoluto, mas mostra separado? 
-  // O pedido: "top 5 categorias que mais tiveram variação pra mais ou pra menos"
-  // -> ordenar por |delta| decrescente dá as maiores mudanças absolutas
   arr.sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta));
-
-  const top5 = arr.slice(0,5);
-  renderVariacoesList(top5, prevY, prevM, y, m, 'mês');
+  renderVariacoesList(arr.slice(0,5), prevY, prevM, y, m, 'mês');
 }
 
-/* ---------- TOP 5 VARIAÇÕES: ANO vs ANO ANTERIOR ---------- */
 function renderVariacoesAno(y) {
   const catAno = {};
   lancamentosDoAno(y).filter(l => l.tipo === 'gasto').forEach(l => {
@@ -1014,7 +1220,6 @@ function renderVariacoesAno(y) {
   lancamentosDoAno(y-1).filter(l => l.tipo === 'gasto').forEach(l => {
     const k = l.categoria||'Outros'; catPrev[k]=(catPrev[k]||0)+Number(l.valor||0);
   });
-
   const cats = new Set([...Object.keys(catAno), ...Object.keys(catPrev)]);
   const arr = [];
   cats.forEach(cat => {
@@ -1027,31 +1232,21 @@ function renderVariacoesAno(y) {
     arr.push({ nome: cat, atual, prev, delta, pct });
   });
   arr.sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta));
-
-  const top5 = arr.slice(0,5);
-  renderVariacoesList(top5, y-1, null, y, null, 'ano');
+  renderVariacoesList(arr.slice(0,5), y-1, null, y, null, 'ano');
 }
 
 function renderVariacoesList(top5, prevY, prevM, curY, curM, tipo) {
   const el = document.getElementById('detVariacoes');
-  if (!top5.length) {
-    el.innerHTML = `<div class="empty">Sem variações no período</div>`;
-    return;
-  }
-  const prevLabel = tipo === 'mês' ? `${MESES[prevM]} ${prevY}` : `${prevY}`;
-  const curLabel = tipo === 'mês' ? `${MESES[curM]} ${curY}` : `${curY}`;
-
+  if (!top5.length) { el.innerHTML = emptyState('Sem variações no período'); return; }
   el.innerHTML = top5.map((it, i) => {
     const up = it.delta > 0;
     const abs = Math.abs(it.delta);
     const pctStr = it.pct === null ? 'novo' : `${it.pct > 0 ? '+' : ''}${it.pct.toFixed(1)}%`;
-    // barra: tamanho relativo dentro dos top5
     const maxAbs = Math.max(...top5.map(x => Math.abs(x.delta)), 1);
     const barPct = (abs / maxAbs) * 100;
     const barCls = up ? 'pos' : 'neg';
     const deltaCls = up ? 'up' : 'down';
     const arrow = up ? '▲' : '▼';
-
     return `
       <div class="rank-row">
         <div class="rank-pos">#${i+1}</div>
@@ -1067,7 +1262,6 @@ function renderVariacoesList(top5, prevY, prevM, curY, curM, tipo) {
   }).join('');
 }
 
-/* ---------- BAR CHART ANUAL ---------- */
 function renderBarChart(y, highlightMonth) {
   const svg = document.getElementById('detBarChart');
   document.getElementById('detAnoLabel').textContent = y;
@@ -1089,27 +1283,26 @@ function renderBarChart(y, highlightMonth) {
   for (let i = 0; i <= 4; i++) {
     const yy = padT + (chartH/4)*i;
     const val = maxVal * (1 - i/4);
-    html += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#EEE" stroke-width="1"/>`;
+    html += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#EEF1F4" stroke-width="1"/>`;
     html += `<text x="${padL-4}" y="${yy+3}" font-size="8" fill="#999" text-anchor="end">${(val/1000).toFixed(1)}k</text>`;
   }
   data.forEach((d, i) => {
     const cx = padL + barGroupW * i + barGroupW/2;
     const hG = (d.g / maxVal) * chartH;
     const hGa = (d.ga / maxVal) * chartH;
-    html += `<rect x="${cx - barW - 1}" y="${padT + chartH - hG}" width="${barW}" height="${hG}" fill="#E63946" rx="2"/>`;
-    html += `<rect x="${cx + 1}" y="${padT + chartH - hGa}" width="${barW}" height="${hGa}" fill="#10B981" rx="2"/>`;
-    html += `<text x="${cx}" y="${H-8}" font-size="8.5" fill="#8E8E93" text-anchor="middle">${MESES_ABR[i]}</text>`;
+    html += `<rect x="${cx - barW - 1}" y="${padT + chartH - hG}" width="${barW}" height="${hG}" fill="#C0392B" rx="2"/>`;
+    html += `<rect x="${cx + 1}" y="${padT + chartH - hGa}" width="${barW}" height="${hGa}" fill="#2E7D32" rx="2"/>`;
+    html += `<text x="${cx}" y="${H-8}" font-size="8.5" fill="#7B8794" text-anchor="middle">${MESES_ABR[i]}</text>`;
   });
   if (highlightMonth !== null && highlightMonth >= 0 && highlightMonth < 12) {
     const cx = padL + barGroupW * highlightMonth + barGroupW/2;
     html += `<rect x="${cx - barGroupW/2 + 1}" y="${padT}" width="${barGroupW - 2}" height="${chartH}"
-      fill="none" stroke="#5B21B6" stroke-width="1.5" stroke-dasharray="3 2" rx="3"/>`;
+      fill="none" stroke="#0F4C5C" stroke-width="1.5" stroke-dasharray="3 2" rx="3"/>`;
   }
-  html += `<line x1="${padL}" y1="${padT+chartH}" x2="${W-padR}" y2="${padT+chartH}" stroke="#DDD" stroke-width="1"/>`;
+  html += `<line x1="${padL}" y1="${padT+chartH}" x2="${W-padR}" y2="${padT+chartH}" stroke="#DDE1E6" stroke-width="1"/>`;
   svg.innerHTML = html;
 }
 
-/* ---------- ESTATÍSTICAS ANUAIS (rodapé) ---------- */
 function renderYearStats(y) {
   const list = lancamentosDoAno(y);
   const totalG = somarTipo(list, 'gasto');
@@ -1130,13 +1323,13 @@ function renderYearStats(y) {
     if (!melhorMes || saldo > melhorMes.saldo) melhorMes = { m, saldo };
   }
   document.getElementById('detYearStats').innerHTML = `
-    <div class="stat-box"><div class="k">Gastos no ano</div><div class="v red">${fmtBRL(totalG)}</div></div>
-    <div class="stat-box"><div class="k">Ganhos no ano</div><div class="v green">${fmtBRL(totalGa)}</div></div>
+    <div class="stat-box"><div class="k">Despesas no ano</div><div class="v red">${fmtBRL(totalG)}</div></div>
+    <div class="stat-box"><div class="k">Receitas no ano</div><div class="v green">${fmtBRL(totalGa)}</div></div>
     <div class="stat-box"><div class="k">Saldo do ano</div>
       <div class="v ${totalGa-totalG>=0?'green':'red'}">${fmtBRL(totalGa-totalG)}</div></div>
-    <div class="stat-box"><div class="k">Lançamentos</div><div class="v">${qtd}</div>
+    <div class="stat-box"><div class="k">Registros</div><div class="v">${qtd}</div>
       <div class="sub">${mesesAtivos} mês(es) ativo(s)</div></div>
-    <div class="stat-box"><div class="k">Categoria top</div><div class="v purple">${top ? top[0] : '—'}</div>
+    <div class="stat-box"><div class="k">Categoria top</div><div class="v primary">${top ? top[0] : '—'}</div>
       <div class="sub">${top ? fmtBRL(top[1]) : 'sem dados'}</div></div>
     <div class="stat-box"><div class="k">Melhor mês (saldo)</div><div class="v">${melhorMes ? MESES[melhorMes.m] : '—'}</div>
       <div class="sub">${melhorMes ? fmtBRL(melhorMes.saldo) : 'sem dados'}</div></div>
@@ -1144,7 +1337,7 @@ function renderYearStats(y) {
 }
 
 /* ============================================================
-   LANÇAMENTO
+   NOVO REGISTRO
    ============================================================ */
 const lancamento = document.getElementById('lancamento');
 const keypadOverlay = document.getElementById('keypadOverlay');
@@ -1158,6 +1351,7 @@ let editing = null, currentTipo = 'gasto', rawAmount = '', currentCategoria = ''
 
 function openLancamento(lanc) {
   editing = lanc ? lanc.id : null;
+  document.getElementById('lancTitle').textContent = lanc ? 'Editar registro' : 'Novo registro';
   if (lanc) {
     currentTipo = lanc.tipo;
     rawAmount = String(Math.round((Number(lanc.valor)||0)*100));
@@ -1180,7 +1374,7 @@ function syncLancUI() {
   categoriaText.textContent = currentCategoria || 'Categoria';
   categoriaText.classList.toggle('placeholder', !currentCategoria);
   const conta = state.contas.find(c => c.id === currentContaId);
-  contaText.textContent = conta ? conta.nome : 'Conta';
+  contaText.textContent = conta ? conta.nome : 'Carteira';
   contaText.classList.toggle('placeholder', !conta);
   document.getElementById('checkPago').classList.toggle('active', currentPago);
   document.getElementById('checkRepete').classList.toggle('active', currentRepete);
@@ -1226,9 +1420,9 @@ document.getElementById('fieldCategoria').addEventListener('click', () => {
 });
 document.getElementById('fieldConta').addEventListener('click', () => {
   openSheet(`
-    <h3>Escolha a conta</h3>
-    ${state.contas.map(c => `<div class="sheet-item" data-conta="${c.id}"><span class="name">${c.nome}</span><span style="color:var(--purple);font-weight:700">${fmtBRL(saldoConta(c))}</span></div>`).join('')}
-    <div class="sheet-add"><input id="novaConta" placeholder="Nova conta..." /><button id="addContaQuick">+</button></div>
+    <h3>Escolha a carteira</h3>
+    ${state.contas.map(c => `<div class="sheet-item" data-conta="${c.id}"><span class="name">${c.nome}</span><span style="color:var(--primary);font-weight:700">${fmtBRL(saldoConta(c))}</span></div>`).join('')}
+    <div class="sheet-add"><input id="novaConta" placeholder="Nova carteira..." /><button id="addContaQuick">+</button></div>
   `);
   sheetContent.querySelectorAll('[data-conta]').forEach(el => el.addEventListener('click', () => {
     currentContaId = el.dataset.conta; syncLancUI(); sheetOverlay.classList.remove('open');
@@ -1244,7 +1438,7 @@ document.getElementById('saveLanc').addEventListener('click', () => {
   const valor = parseInt(rawAmount||'0',10)/100;
   if (!valor || valor <= 0) { toast('Informe um valor'); return; }
   if (!currentCategoria) { toast('Escolha uma categoria'); return; }
-  if (!currentContaId) { toast('Escolha uma conta'); return; }
+  if (!currentContaId) { toast('Escolha uma carteira'); return; }
   const conta = state.contas.find(c => c.id === currentContaId);
   const lanc = {
     id: editing || uid(), tipo: currentTipo, valor, categoria: currentCategoria,
@@ -1260,7 +1454,7 @@ document.getElementById('saveLanc').addEventListener('click', () => {
 });
 
 /* ============================================================
-   DETALHE LANÇAMENTO
+   DETALHE REGISTRO
    ============================================================ */
 const detailOverlay = document.getElementById('detailOverlay');
 const detailContent = document.getElementById('detailContent');
@@ -1268,19 +1462,19 @@ detailOverlay.addEventListener('click', e => { if (e.target === detailOverlay) d
 function openDetail(id) {
   const l = state.lancamentos.find(x => x.id === id); if (!l) return;
   detailContent.innerHTML = `
-    <h3>${l.tipo === 'gasto' ? 'Gasto' : 'Ganho'} — ${l.categoria}</h3>
+    <h3>${l.tipo === 'gasto' ? 'Despesa' : 'Receita'} — ${l.categoria}</h3>
     <div class="detail-row"><span class="k">Valor</span><span class="v">${fmtBRL(l.valor)}</span></div>
-    <div class="detail-row"><span class="k">Conta</span><span class="v">${l.contaNome||'—'}</span></div>
+    <div class="detail-row"><span class="k">Carteira</span><span class="v">${l.contaNome||'—'}</span></div>
     <div class="detail-row"><span class="k">Data</span><span class="v">${parseDateBR(l.data)}</span></div>
     <div class="detail-row"><span class="k">Descrição</span><span class="v">${l.descricao||'—'}</span></div>
-    <div class="detail-row"><span class="k">Status</span><span class="v">${l.pago?'Pago':'Pendente'}</span></div>
-    <div class="detail-row"><span class="k">Repete</span><span class="v">${l.repete?'Sim':'Não'}</span></div>
-    <button class="btn-purple" id="editLanc">EDITAR</button>
+    <div class="detail-row"><span class="k">Status</span><span class="v">${l.pago?'Confirmado':'Pendente'}</span></div>
+    <div class="detail-row"><span class="k">Recorrente</span><span class="v">${l.repete?'Sim':'Não'}</span></div>
+    <button class="btn-primary" id="editLanc">EDITAR</button>
     <button class="btn-danger" id="delLanc">EXCLUIR</button>
   `;
   detailOverlay.classList.add('open');
   document.getElementById('delLanc').addEventListener('click', () => {
-    if (confirm('Excluir este lançamento?')) {
+    if (confirm('Excluir este registro?')) {
       state.lancamentos = state.lancamentos.filter(x => x.id !== id);
       saveState(); detailOverlay.classList.remove('open');
       renderHome(); renderTodosLancamentos(); renderTodasContas(); toast('Excluído');
@@ -1290,7 +1484,7 @@ function openDetail(id) {
 }
 
 /* ============================================================
-   CONTAS
+   CARTEIRAS
    ============================================================ */
 document.getElementById('addContaBtn').addEventListener('click', () => {
   const nome = document.getElementById('novaContaNome').value.trim(); if (!nome) { toast('Informe o nome'); return; }
@@ -1299,7 +1493,7 @@ document.getElementById('addContaBtn').addEventListener('click', () => {
   state.contas.push({ id: uid(), nome, saldoInicial: saldo });
   saveState();
   document.getElementById('novaContaNome').value = ''; document.getElementById('novaContaSaldo').value = '';
-  renderTodasContas(); renderHome(); toast('Conta adicionada');
+  renderTodasContas(); renderHome(); toast('Carteira adicionada');
 });
 
 /* ============================================================
@@ -1324,7 +1518,7 @@ document.getElementById('tinhaBtn').addEventListener('click', () => {
 });
 
 document.getElementById('resetAll').addEventListener('click', () => {
-  if (confirm('Tem certeza? Todos os lançamentos, contas e config de sync serão apagados.')) {
+  if (confirm('Tem certeza? Todos os registros, carteiras e config de sync serão apagados.')) {
     localStorage.removeItem(STORAGE_KEY);
     state = loadState();
     renderHome(); renderTodosLancamentos(); renderTodasContas(); fillConfig();
@@ -1421,7 +1615,7 @@ document.getElementById('btnExport').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `wiserael-${todayISO()}.json`;
+  a.download = `fluxo-${todayISO()}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
   toast('JSON exportado');
