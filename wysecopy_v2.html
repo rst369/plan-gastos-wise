@@ -499,6 +499,72 @@
   .rank-value .delta { font-size: 11px; color: var(--muted); font-weight: 600; display:block; margin-top: 2px; }
   .rank-value .delta.up { color: var(--red); }
   .rank-value .delta.down { color: var(--green); }
+ /* ===== Aba Fixos ===== */
+.fixos-summary { display:grid; grid-template-columns: repeat(2,1fr); gap:10px; margin-top:4px; }
+.fixos-summary .stat-box .v.green { color: var(--green); }
+.fixos-summary .stat-box .v.red { color: var(--red); }
+
+.fixo-row {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 0; border-bottom:1px solid var(--border);
+}
+.fixo-row:last-child { border-bottom:none; }
+.fixo-info { flex:1; min-width:0; }
+.fixo-nome { font-size:14px; font-weight:600; color:var(--text); }
+.fixo-meta { font-size:11px; color:var(--muted); margin-top:2px; }
+.fixo-valores { text-align:right; flex-shrink:0; }
+.fixo-estimado { font-size:11px; color:var(--muted); font-weight:600; }
+.fixo-real { font-size:14px; font-weight:700; color:var(--text); margin-top:1px; }
+.fixo-real.ok { color:var(--green); }
+.fixo-real.over { color:var(--red); }
+.fixo-real.empty { color:var(--muted); font-weight:600; }
+.fixo-delta { font-size:10px; font-weight:700; margin-top:1px; }
+.fixo-delta.ok { color:var(--green); }
+.fixo-delta.over { color:var(--red); }
+
+.fixo-bar-bg { height:6px; background:#EEF1F4; border-radius:3px; margin-top:6px; overflow:hidden; }
+.fixo-bar { height:100%; border-radius:3px; background:var(--green); }
+.fixo-bar.over { background:var(--red); }
+
+.fixo-actions { display:flex; gap:6px; flex-shrink:0; }
+.fixo-actions button {
+  background:none; border:none; cursor:pointer; padding:6px;
+  color:var(--muted); display:grid; place-items:center; border-radius:8px;
+}
+.fixo-actions button:hover { background:var(--border); }
+.fixo-actions button.del { color:var(--red); }
+
+/* Histórico 4 meses */
+.hist-row { display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.hist-row:last-child { border-bottom:none; }
+.hist-mes { width:42px; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; flex-shrink:0; }
+.hist-main { flex:1; min-width:0; }
+.hist-cat { font-weight:600; color:var(--text); font-size:13px; }
+.hist-bar-bg { height:6px; background:#EEF1F4; border-radius:3px; margin-top:4px; overflow:hidden; }
+.hist-bar { height:100%; border-radius:3px; }
+.hist-bar.inside { background:var(--green); }
+.hist-bar.over { background:var(--red); }
+.hist-val { text-align:right; font-weight:700; font-size:12px; flex-shrink:0; min-width:96px; }
+.hist-val .sub { font-size:10px; font-weight:600; color:var(--muted); display:block; margin-top:1px; }
+.hist-val.inside { color:var(--green); }
+.hist-val.over { color:var(--red); }
+
+.hist-badge {
+  display:inline-block; font-size:10px; font-weight:700; padding:2px 7px;
+  border-radius:10px; margin-left:6px; vertical-align:middle;
+}
+.hist-badge.inside { background:#E8F3E9; color:var(--green); }
+.hist-badge.over { background:#F9E6E4; color:var(--red); }
+
+/* Modal fixo */
+.fixo-modal-field { margin-bottom:12px; }
+.fixo-modal-field label { display:block; font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+.fixo-modal-field input, .fixo-modal-field select {
+  width:100%; border:1px solid var(--border); border-radius:10px;
+  padding:11px 12px; font-size:14px; font-weight:600; color:var(--text);
+  background:#fff; font-family:inherit;
+}
+.fixo-modal-field input:focus, .fixo-modal-field select:focus { outline:none; border-color:var(--primary); }
 </style>
 </head>
 <body>
@@ -658,6 +724,41 @@
     </div>
   </div>
 
+    <!-- ========== GASTOS FIXOS ========== -->
+  <div class="screen" id="screen-fixos">
+    <div class="top-bar" style="justify-content:flex-start;gap:10px">
+      <button class="icon-btn" id="backHome4">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="brand-name" style="font-size:17px">Gastos fixos</div>
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <div class="selectors">
+        <select id="fixoMes"></select>
+        <select id="fixoAno"></select>
+      </div>
+      <div class="fixos-summary" id="fixosSummary"></div>
+    </div>
+
+    <div class="card">
+      <h2>Fixos cadastrados</h2>
+      <div id="fixosList"></div>
+      <div class="sheet-add" style="margin-top:14px">
+        <div class="field" id="novoFixoCatField" style="flex:1;border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--border)">
+          <span class="f-text placeholder" id="novoFixoCatText">Categoria</span>
+        </div>
+        <input id="novoFixoValor" placeholder="Estimado" style="max-width:110px" />
+        <button id="addFixoBtn">+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Histórico — últimos 4 meses</h2>
+      <div id="fixoHistorico"></div>
+    </div>
+  </div>
+
   <!-- ========== CONFIG ========== -->
   <div class="screen" id="screen-config">
     <div class="top-bar" style="justify-content:flex-start;gap:10px">
@@ -710,6 +811,10 @@
     <button data-tab="recentes">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
       <span>Registros</span>
+    </button>
+    <button data-tab="fixos">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Fixos</span>
     </button>
     <div class="nav-spacer"></div>
     <button data-tab="contas">
@@ -883,7 +988,12 @@ function loadState() {
     };
   } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
 }
-function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function saveState() {
+  if (document.getElementById('screen-fixos').classList.contains('active')) renderFixos();
+  
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+ }
 
 /* ============================================================
    UTIL
@@ -1071,6 +1181,7 @@ function renderTodasContas() {
         state.contas = state.contas.filter(c => c.id !== id);
         saveState(); renderTodasContas(); renderHome(); toast('Carteira excluída');
       }
+      if (document.getElementById('screen-fixos').classList.contains('active')) renderFixos();
     });
   });
 }
@@ -1253,7 +1364,9 @@ const screens = {
   home: document.getElementById('screen-home'),
   recentes: document.getElementById('screen-recentes'),
   contas: document.getElementById('screen-contas'),
-  config: document.getElementById('screen-config')
+  config: document.getElementById('screen-config'),
+  fixos: document.getElementById('screen-fixos')   // ← adicione esta linha
+
 };
 function showScreen(name) {
   Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -1263,6 +1376,7 @@ function showScreen(name) {
   if (name === 'contas') renderTodasContas();
   if (name === 'home') renderHome();
   if (name === 'config') fillConfig();
+  if (name === 'fixos') renderFixos();
 }
 document.querySelectorAll('.bottom-nav button').forEach(b => b.addEventListener('click', () => showScreen(b.dataset.tab)));
 document.getElementById('verRecentes').addEventListener('click', () => showScreen('recentes'));
@@ -1270,6 +1384,7 @@ document.getElementById('verContas').addEventListener('click', () => showScreen(
 document.getElementById('backHome1').addEventListener('click', () => showScreen('home'));
 document.getElementById('backHome2').addEventListener('click', () => showScreen('home'));
 document.getElementById('backHome3').addEventListener('click', () => showScreen('home'));
+document.getElementById('backHome4').addEventListener('click', () => showScreen('home'));
 
 /* ============================================================
    DETALHE
@@ -1914,11 +2029,368 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
 });
 
 /* ============================================================
+   GASTOS FIXOS
+   ============================================================ */
+// Estrutura no state:
+// state.fixos = [{ id, nome, valorEstimado, categoria, contaId }]
+// Os gastos reais do mês são os lancamentos tipo='gasto' que têm
+// categoria igual à do fixo (ou nome igual, se preferir).
+
+// Garante o array no state (compatível com dados antigos)
+if (!Array.isArray(state.fixos)) state.fixos = [];
+
+const fixoMesEl = document.getElementById('fixoMes');
+const fixoAnoEl = document.getElementById('fixoAno');
+
+function initFixos() {
+  const cur = mesAtual();
+  fixoMesEl.innerHTML = MESES.map((n,i) => `<option value="${i}">${n}</option>`).join('');
+  fixoMesEl.value = String(cur.m);
+  const anos = anosDisponiveis();
+  fixoAnoEl.innerHTML = anos.map(y => `<option value="${y}">${y}</option>`).join('');
+  fixoAnoEl.value = String(cur.y);
+}
+fixoMesEl.addEventListener('change', renderFixos);
+fixoAnoEl.addEventListener('change', renderFixos);
+
+function getFixoRealNoMes(fixo, y, m) {
+  // Soma lançamentos de gasto da categoria do fixo no mês
+  const list = lancamentosDoMes(y, m).filter(l =>
+    l.tipo === 'gasto' &&
+    (l.categoria || '') === (fixo.categoria || '') &&
+    (!fixo.contaId || l.contaId === fixo.contaId)
+  );
+  return list.reduce((s,l) => s + (Number(l.valor)||0), 0);
+}
+
+function renderFixos() {
+  const y = parseInt(fixoAnoEl.value, 10);
+  const m = parseInt(fixoMesEl.value, 10);
+  const mesNome = MESES[m];
+
+  // Resumo do mês
+  let totalEstimado = 0, totalReal = 0;
+  state.fixos.forEach(f => {
+    totalEstimado += Number(f.valorEstimado)||0;
+    totalReal += getFixoRealNoMes(f, y, m);
+  });
+  const delta = totalReal - totalEstimado;
+  const dentro = delta <= 0;
+  const pct = totalEstimado > 0 ? (totalReal/totalEstimado*100) : 0;
+
+  document.getElementById('fixosSummary').innerHTML = `
+    <div class="stat-box"><div class="k">Estimado (${mesNome})</div><div class="v primary">${fmtBRL(totalEstimado)}</div></div>
+    <div class="stat-box"><div class="k">Realizado</div><div class="v ${dentro?'green':'red'}">${fmtBRL(totalReal)}</div>
+      <div class="sub">${pct.toFixed(0)}% do estimado</div></div>
+    <div class="stat-box"><div class="k">Saldo</div><div class="v ${dentro?'green':'red'}">${fmtBRL(-delta)}</div>
+      <div class="sub">${dentro?'dentro do estimado':'acima do estimado'}</div></div>
+    <div class="stat-box"><div class="k">Fixos ativos</div><div class="v">${state.fixos.length}</div>
+      <div class="sub">cadastrados</div></div>
+  `;
+
+  // Lista de fixos
+  const el = document.getElementById('fixosList');
+  if (!state.fixos.length) {
+    el.innerHTML = emptyState('Nenhum gasto fixo cadastrado');
+  } else {
+    el.innerHTML = state.fixos.map(f => {
+      const real = getFixoRealNoMes(f, y, m);
+      const est = Number(f.valorEstimado)||0;
+      const diff = real - est;
+      const over = diff > 0.005;
+      const barPct = est > 0 ? Math.min(100, (real/est*100)) : 0;
+      const cat = f.categoria || f.nome || 'Sem categoria';
+      const conta = state.contas.find(c => c.id === f.contaId);
+      return `
+        <div class="fixo-row">
+          <div class="fixo-info">
+            <div class="fixo-nome">${cat}</div>
+            <div class="fixo-meta">${conta?conta.nome:'Todas as carteiras'}</div>
+                  <div class="fixo-bar-bg"><div class="fixo-bar ${over?'over':''}" style="width:${barPct}%"></div></div>
+                </div>
+                <div class="fixo-valores">
+                  <div class="fixo-estimado">Est. ${fmtBRL(est)}</div>
+                  <div class="fixo-real ${real===0?'empty':over?'over':'ok'}">${real===0?'—':fmtBRL(real)}</div>
+                  ${real>0 ? `<div class="fixo-delta ${over?'over':'ok'}">${over?'+':''}${fmtBRL(diff)}</div>` : ''}
+                </div>
+                <div class="fixo-actions">
+                  <button data-edit="${f.id}" title="Editar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
+                  </button>
+                  <button class="del" data-del="${f.id}" title="Excluir">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                  </button>
+                </div>
+              </div>`;
+    }).join('');
+    el.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+      if (confirm('Excluir este gasto fixo?')) {
+        state.fixos = state.fixos.filter(f => f.id !== b.dataset.del);
+        saveState(); renderFixos(); toast('Fixo excluído');
+      }
+    }));
+    el.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
+      const f = state.fixos.find(x => x.id === b.dataset.edit);
+      if (f) abrirModalFixo(f);
+    }));
+  }
+
+  renderHistoricoFixos(y, m);
+}
+
+function renderHistoricoFixos(y, m) {
+  const el = document.getElementById('fixoHistorico');
+  if (!state.fixos.length) { el.innerHTML = emptyState('Cadastre fixos para ver o histórico'); return; }
+
+  // Últimos 4 meses (incluindo o atual), do mais recente para o mais antigo
+  const meses = [];
+  for (let i = 0; i < 4; i++) {
+    let mm = m - i, yy = y;
+    while (mm < 0) { mm += 12; yy--; }
+    meses.push({ y: yy, m: mm });
+  }
+
+  // Para cada mês, calcula por fixo se ficou dentro ou fora
+  const linhas = [];
+  meses.forEach(({y: yy, m: mm}) => {
+    state.fixos.forEach(f => {
+      const est = Number(f.valorEstimado)||0;
+      const real = getFixoRealNoMes(f, yy, mm);
+      if (real === 0 && est === 0) return;
+      const diff = real - est;
+      const over = diff > 0.005;
+      linhas.push({
+        mesLabel: `${MESES_ABR[mm]}/${String(yy).slice(2)}`,
+        nome: f.categoria || f.nome || 'Sem categoria',
+        est, real, over,
+        pct: est > 0 ? (real/est*100) : (real > 0 ? 999 : 0)
+      });
+    });
+  });
+
+  if (!linhas.length) { el.innerHTML = emptyState('Sem dados nos últimos 4 meses'); return; }
+
+  // Agrupa por mês
+  const porMes = {};
+  linhas.forEach(l => { (porMes[l.mesLabel] = porMes[l.mesLabel] || []).push(l); });
+
+  let html = '';
+  meses.forEach(({y: yy, m: mm}) => {
+    const label = `${MESES_ABR[mm]}/${String(yy).slice(2)}`;
+    const itens = porMes[label] || [];
+    if (!itens.length) return;
+    const inside = itens.filter(i => !i.over).length;
+    const over = itens.filter(i => i.over).length;
+    html += `<div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin:14px 0 4px">
+      ${MESES[mm]} ${yy} <span class="hist-badge ${over?'over':'inside'}">${inside} dentro · ${over} fora</span>
+    </div>`;
+    // Ordena: fora primeiro, depois dentro, por diferença absoluta
+    itens.sort((a,b) => (b.real - b.est) - (a.real - a.est));
+    itens.forEach(it => {
+      const barPct = Math.min(100, it.pct);
+      const cls = it.over ? 'over' : 'inside';
+      const diff = it.real - it.est;
+      html += `
+        <div class="hist-row">
+          <div class="hist-mes">${it.mesLabel.split('/')[0]}</div>
+          <div class="hist-main">
+            <div class="hist-cat">${it.nome}</div>
+            <div class="hist-bar-bg"><div class="hist-bar ${cls}" style="width:${barPct}%"></div></div>
+          </div>
+          <div class="hist-val ${cls}">
+            ${fmtBRL(it.real)}
+            <span class="sub">${it.over?'+':''}${fmtBRL(diff)} vs ${fmtBRL(it.est)}</span>
+          </div>
+        </div>`;
+    });
+  });
+  el.innerHTML = html;
+}
+
+/* Modal de cadastro/edição de fixo — chave é a categoria (sem nome) */
+let _fixoEditando = null;
+let _fixoCategoria = '';
+
+function abrirModalFixo(fixo) {
+  _fixoEditando = fixo || null;
+  _fixoCategoria = fixo?.categoria || fixo?.nome || '';
+  renderModalFixo(fixo?.valorEstimado || 0, fixo?.contaId || '');
+}
+
+const editando = !!_fixoEditando;
+function renderModalFixo(valorEstimado, contaId) {
+  openSheet(`
+    <h3>${editando?'Editar':'Novo'} gasto fixo</h3>
+    <div class="fixo-modal-field">
+      <label>Categoria</label>
+      <div class="field" id="fxFieldCategoria" style="border-bottom:1px solid var(--border);padding:11px 0;cursor:pointer">
+        <span class="f-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </span>
+        <span class="f-text ${_fixoCategoria?'':'placeholder'}" id="fxCategoriaText">${_fixoCategoria||'Categoria'}</span>
+      </div>
+    </div>
+    <div class="fixo-modal-field">
+      <label>Valor estimado (mensal)</label>
+      <input id="fxValor" value="${valorEstimado ? String(valorEstimado).replace('.',',') : ''}" placeholder="0,00" inputmode="decimal" />
+    </div>
+    <div class="fixo-modal-field">
+      <label>Carteira (opcional)</label>
+      <select id="fxConta">
+        <option value="">Todas</option>
+        ${state.contas.map(c => `<option value="${c.id}" ${c.id===contaId?'selected':''}>${c.nome}</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn-primary" id="fxSalvar">${editando?'Salvar alterações':'Cadastrar'}</button>
+    ${editando?'<button class="btn-danger" id="fxExcluir">Excluir</button>':''}
+  `);
+
+  document.getElementById('fxFieldCategoria').addEventListener('click', () => {
+    openSheet(`
+      <h3>Escolha a categoria</h3>
+      ${state.categorias.map(c => `<div class="sheet-item" data-cat="${c}"><span class="name">${c}</span></div>`).join('')}
+      <div class="sheet-add"><input id="novaCat" placeholder="Nova categoria..." /><button id="addCatBtn">+</button></div>
+    `);
+    sheetContent.querySelectorAll('[data-cat]').forEach(el => el.addEventListener('click', () => {
+      _fixoCategoria = el.dataset.cat;
+      renderModalFixo(
+        parseFloat((document.getElementById('fxValor')?.value||'').replace(',','.')) || 0,
+        document.getElementById('fxConta')?.value || ''
+      );
+    }));
+    document.getElementById('addCatBtn').addEventListener('click', () => {
+      const nome = document.getElementById('novaCat').value.trim(); if (!nome) return;
+      if (!state.categorias.includes(nome)) state.categorias.push(nome);
+      saveState();
+      _fixoCategoria = nome;
+      renderModalFixo(
+        parseFloat((document.getElementById('fxValor')?.value||'').replace(',','.')) || 0,
+        document.getElementById('fxConta')?.value || ''
+      );
+    });
+  });
+
+  const fxSalvar = document.getElementById('fxSalvar');
+  if (fxSalvar) fxSalvar.addEventListener('click', () => {
+    const valorStr = document.getElementById('fxValor').value.trim().replace(/\./g,'').replace(',','.');
+    const valor = parseFloat(valorStr) || 0;
+    const contaId = document.getElementById('fxConta').value;
+    if (!_fixoCategoria) { toast('Escolha uma categoria'); return; }
+    if (valor <= 0) { toast('Informe o valor estimado'); return; }
+    const duplicado = state.fixos.find(x =>
+      x.id !== (_fixoEditando?.id) &&
+      (x.categoria||x.nome||'') === _fixoCategoria &&
+      (x.contaId||'') === contaId
+    );
+    if (duplicado) { toast('Já existe um fixo para essa categoria/carteira'); return; }
+    if (_fixoEditando) {
+      const idx = state.fixos.findIndex(x => x.id === _fixoEditando.id);
+      if (idx >= 0) state.fixos[idx] = { ...state.fixos[idx], categoria: _fixoCategoria, valorEstimado: valor, contaId };
+    } else {
+      state.fixos.push({ id: uid(), categoria: _fixoCategoria, valorEstimado: valor, contaId });
+    }
+    saveState(); sheetOverlay.classList.remove('open');
+    renderFixos(); toast(_fixoEditando?'Atualizado':'Fixo cadastrado');
+  });
+
+  if (editando) {
+    const fxExcluir = document.getElementById('fxExcluir');
+    if (fxExcluir) fxExcluir.addEventListener('click', () => {
+      if (confirm('Excluir este gasto fixo?')) {
+        state.fixos = state.fixos.filter(x => x.id !== _fixoEditando.id);
+        saveState(); sheetOverlay.classList.remove('open');
+        renderFixos(); toast('Excluído');
+      }
+    });
+  }
+}
+
+  function atualizarCategoriaFixo() {
+    const t = document.getElementById('fxCategoriaText');
+    if (!t) return;
+    t.textContent = categoriaSelecionada || 'Categoria';
+    t.classList.toggle('placeholder', !categoriaSelecionada);
+  }
+
+if(document.getElementById('fxSalvar')!=null){
+    document.getElementById('fxSalvar').addEventListener('click', () => {
+    const nome = document.getElementById('fxNome').value.trim();
+    const valorStr = document.getElementById('fxValor').value.trim().replace(/\./g,'').replace(',','.');
+    const valor = parseFloat(valorStr) || 0;
+    const contaId = document.getElementById('fxConta').value;
+    if (!nome) { toast('Informe o nome'); return; }
+    if (!categoriaSelecionada) { toast('Escolha uma categoria'); return; }
+    if (valor <= 0) { toast('Informe o valor estimado'); return; }
+    if (editando) {
+      const idx = state.fixos.findIndex(x => x.id === fixo.id);
+      if (idx >= 0) state.fixos[idx] = { ...state.fixos[idx], nome, valorEstimado: valor, categoria: categoriaSelecionada, contaId };
+    } else {
+      state.fixos.push({ id: uid(), nome, valorEstimado: valor, categoria: categoriaSelecionada, contaId });
+    }
+    saveState(); sheetOverlay.classList.remove('open');
+    renderFixos(); toast(editando?'Atualizado':'Fixo cadastrado');
+  });
+}
+
+  if (editando) {
+    document.getElementById('fxExcluir').addEventListener('click', () => {
+      if (confirm('Excluir este gasto fixo?')) {
+        state.fixos = state.fixos.filter(x => x.id !== fixo.id);
+        saveState(); sheetOverlay.classList.remove('open');
+        renderFixos(); toast('Excluído');
+      }
+    });
+  }
+
+
+let novoFixoCategoria = '';
+document.getElementById('novoFixoCatField').addEventListener('click', () => {
+  openSheet(`
+    <h3>Escolha a categoria</h3>
+    ${state.categorias.map(c => `<div class="sheet-item" data-cat="${c}"><span class="name">${c}</span></div>`).join('')}
+    <div class="sheet-add"><input id="novaCat" placeholder="Nova categoria..." /><button id="addCatBtn">+</button></div>
+  `);
+  sheetContent.querySelectorAll('[data-cat]').forEach(el => el.addEventListener('click', () => {
+    novoFixoCategoria = el.dataset.cat;
+    const t = document.getElementById('novoFixoCatText');
+    t.textContent = novoFixoCategoria; t.classList.remove('placeholder');
+    sheetOverlay.classList.remove('open');
+  }));
+  document.getElementById('addCatBtn').addEventListener('click', () => {
+    const nome = document.getElementById('novaCat').value.trim(); if (!nome) return;
+    if (!state.categorias.includes(nome)) state.categorias.push(nome);
+    saveState();
+    novoFixoCategoria = nome;
+    const t = document.getElementById('novoFixoCatText');
+    t.textContent = novoFixoCategoria; t.classList.remove('placeholder');
+    sheetOverlay.classList.remove('open');
+  });
+});
+
+document.getElementById('addFixoBtn').addEventListener('click', () => {
+  const valorStr = document.getElementById('novoFixoValor').value.trim().replace(/\./g,'').replace(',','.');
+  const valor = parseFloat(valorStr) || 0;
+  if (!novoFixoCategoria) { toast('Escolha uma categoria'); return; }
+  if (valor <= 0) { toast('Informe o valor estimado'); return; }
+  const dup = state.fixos.find(x => (x.categoria||x.nome||'') === novoFixoCategoria && !x.contaId);
+  if (dup) { toast('Já existe fixo para essa categoria'); return; }
+  state.fixos.push({ id: uid(), categoria: novoFixoCategoria, valorEstimado: valor, contaId: '' });
+  saveState();
+  novoFixoCategoria = '';
+  const t = document.getElementById('novoFixoCatText');
+  t.textContent = 'Categoria'; t.classList.add('placeholder');
+  document.getElementById('novoFixoValor').value = '';
+  renderFixos(); toast('Fixo cadastrado');
+});
+
+/* ============================================================
    INIT
    ============================================================ */
    
 initFilters();
 renderHome();
+initFixos();
+renderFixos();
 dataInput.value = todayISO();
 
 if (state.sync?.auto && state.sync?.url) {
